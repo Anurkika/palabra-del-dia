@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crónica del Día</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 800px;
+      height: 480px;
+      background: #ffffff;
+      color: #000000;
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+
+    .sheet {
+      width: 100%;
+      height: 100%;
+      padding: 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .masthead {
+      border-top: 4px solid #000000;
+      border-bottom: 2px solid #000000;
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .paper-title {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .dateline {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .body-grid {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 18px 0;
+      border-bottom: 2px solid #000000;
+    }
+
+    .kicker {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .year-heading {
+      font-size: 54px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      border-left: 6px solid #000000;
+      padding-left: 18px;
+    }
+
+    .event-text {
+      font-size: 24px;
+      line-height: 1.38;
+    }
+
+    .footer {
+      padding-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <div class="paper-title">La Gaceta Histórica</div>
+      <div class="dateline" id="fecha-hoy"></div>
+    </header>
+
+    <main class="body-grid">
+      <div class="kicker">Tal día como hoy</div>
+      <div class="year-heading" id="anio">Cargando...</div>
+      <p class="event-text" id="efemeride">Consultando archivo histórico en Wikipedia...</p>
+    </main>
+
+    <footer class="footer">
+      <span>Edición 800×480</span>
+      <span id="fuente">Wikipedia · Español</span>
+    </footer>
+  </div>
+
+  <script>
+    const hoy = new Date();
+    const mes = String(hoy.getMonth() + 1).padStart(2, "0");
+    const dia = String(hoy.getDate()).padStart(2, "0");
+
+    document.getElementById("fecha-hoy").textContent = hoy.toLocaleDateString("es-ES", {
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+    function mostrarRespaldo() {
+      document.getElementById("anio").textContent = "1901";
+      document.getElementById("efemeride").textContent =
+        "Guglielmo Marconi recibe la primera señal transatlántica de radio sin hilos entre Cornualles y Terranova.";
+    }
+
+    async function cargarEfemeride() {
+      const url = `https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mes}/${dia}`;
+      try {
+        const respuesta = await fetch(url);
+        if (!respuesta.ok) throw new Error("Error de red");
+        const datos = await respuesta.json();
+        const eventos = (datos.events || []).filter(
+          (ev) => ev.text && ev.text.length >= 45 && ev.text.length <= 240
+        );
+        const lista = eventos.length > 0 ? eventos : (datos.events || []);
+        if (lista.length === 0) throw new Error("Sin eventos");
+
+        const indice = (hoy.getFullYear() * 31 + hoy.getDate()) % lista.length;
+        const elegido = lista[indice];
+
+        document.getElementById("anio").textContent =
+          elegido.year < 0 ? `${Math.abs(elegido.year)} a. C.` : `Año ${elegido.year}`;
+        document.getElementById("efemeride").textContent = elegido.text;
+      } catch (e) {
+        mostrarRespaldo();
+      }
+    }
+
+    cargarEfemeride();
+  </script>
+</body>
+</html>
