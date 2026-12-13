@@ -155,16 +155,16 @@
       <section class="box">
         <div>
           <div class="tag">Palabra del día</div>
-          <div class="word-main" id="palabra">Cargando...</div>
+          <div class="word-main" id="palabra">Sin datos</div>
           <div class="word-meta" id="palabra-tipo"></div>
-          <div class="word-def" id="palabra-def"></div>
+          <div class="word-def" id="palabra-def">Revisa ../datos.json</div>
         </div>
       </section>
 
       <div class="right-col">
         <section class="box">
           <div class="tag">Cita del día</div>
-          <p class="quote-text" id="cita-texto">Cargando cita...</p>
+          <p class="quote-text" id="cita-texto">Revisa ../citas/citas.json</p>
           <div class="quote-author" id="cita-autor"></div>
         </section>
 
@@ -172,7 +172,7 @@
           <div class="tag">Tal día como hoy</div>
           <div>
             <div class="wiki-title" id="wiki-titulo">Efeméride</div>
-            <p class="wiki-text" id="wiki-texto">Cargando efeméride...</p>
+            <p class="wiki-text" id="wiki-texto">Revisa la ruta de efemérides</p>
           </div>
         </section>
       </div>
@@ -182,8 +182,16 @@
   <script>
     const CONFIG = {
       offsetHoras: 1,
-      urlPalabras: "../datos.json",
-      urlCitas: "../citas/datos.json",
+      urlsPalabras: [
+        "../datos.json",
+        "../palabras/datos.json",
+        "../palabras.json"
+      ],
+      urlsCitas: [
+        "../citas/citas.json",
+        "../citas/datos.json",
+        "../citas.json"
+      ],
       urlsEfemerides: [
         "../efem\u00e9rides/datos.json",
         "../efemerides/datos.json",
@@ -213,7 +221,7 @@
       }
     }
 
-    async function cargarPrimeraEfemeride(urls) {
+    async function cargarPrimeroValido(urls) {
       for (const url of urls) {
         const datos = await cargarJsonSeguro(url);
         if (datos) return datos;
@@ -241,12 +249,7 @@
     }
 
     (async () => {
-      const [datosPalabras, datosCitas, datosEfemerides] = await Promise.all([
-        cargarJsonSeguro(CONFIG.urlPalabras),
-        cargarJsonSeguro(CONFIG.urlCitas),
-        cargarPrimeraEfemeride(CONFIG.urlsEfemerides)
-      ]);
-
+      const datosPalabras = await cargarPrimeroValido(CONFIG.urlsPalabras);
       const p = obtenerEntrada(datosPalabras, diaDelAnio);
       if (p) {
         document.getElementById("palabra").textContent =
@@ -257,6 +260,7 @@
           p.definicion || p.definición || p.significado || p.descripcion || "";
       }
 
+      const datosCitas = await cargarPrimeroValido(CONFIG.urlsCitas);
       const c = obtenerEntrada(datosCitas, diaDelAnio);
       if (c) {
         document.getElementById("cita-texto").textContent =
@@ -267,6 +271,7 @@
           obraLimpia ? `${autor} · ${obraLimpia}` : autor;
       }
 
+      const datosEfemerides = await cargarPrimeroValido(CONFIG.urlsEfemerides);
       const e = obtenerEntrada(datosEfemerides, diaDelAnio);
       if (e) {
         document.getElementById("wiki-titulo").textContent =
