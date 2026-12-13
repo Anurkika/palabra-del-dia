@@ -58,9 +58,9 @@
     }
 
     .quote-text {
-      font-size: 32px;
+      font-size: 31px;
       line-height: 1.34;
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
 
     .author-line {
@@ -100,7 +100,7 @@
 
     <main class="quote-box">
       <div class="quote-mark">“</div>
-      <p class="quote-text" id="cita"></p>
+      <p class="quote-text" id="cita">Cargando cita...</p>
       <div class="author-line">
         <span id="autor"></span>
         <span class="source-note" id="obra"></span>
@@ -114,56 +114,45 @@
   </div>
 
   <script>
-    const citas = [
+    const respaldo = [
       {
         texto: "No es que tengamos poco tiempo, sino que perdemos mucho.",
         autor: "Séneca",
         obra: " · De brevitate vitae"
-      },
-      {
-        texto: "La atención es la forma más rara y pura de generosidad.",
-        autor: "Simone Weil"
-      },
-      {
-        texto: "Quien tiene un porqué para vivir puede soportar casi cualquier cómo.",
-        autor: "Friedrich Nietzsche"
-      },
-      {
-        texto: "La claridad es la cortesía del que escribe.",
-        autor: "José Ortega y Gasset"
-      },
-      {
-        texto: "Haz lo que puedas, con lo que tengas, donde estés.",
-        autor: "Theodore Roosevelt"
-      },
-      {
-        texto: "A veces no sabemos qué es lo que buscamos hasta que lo encontramos.",
-        autor: "María Zambrano"
-      },
-      {
-        texto: "La constancia vence lo que la dicha no alcanza.",
-        autor: "Refrán castellano"
-      },
-      {
-        texto: "El orden exterior ayuda a poner calma dentro de la cabeza.",
-        autor: "Proverbio"
       }
     ];
 
     const hoy = new Date();
     const inicioAno = new Date(hoy.getFullYear(), 0, 0);
     const diaDelAno = Math.floor((hoy - inicioAno) / 86400000);
-    const actual = citas[diaDelAno % citas.length];
 
     document.getElementById("fecha").textContent = hoy.toLocaleDateString("es-ES", {
       day: "2-digit",
       month: "long",
       year: "numeric"
     });
-    document.getElementById("cita").textContent = actual.texto;
-    document.getElementById("autor").textContent = actual.autor;
-    document.getElementById("obra").textContent = actual.obra || "";
     document.getElementById("indice-dia").textContent = `Día ${diaDelAno} del año`;
+
+    function pintar(lista) {
+      const actual = lista[diaDelAno % lista.length];
+      document.getElementById("cita").textContent = actual.texto;
+      document.getElementById("autor").textContent = actual.autor;
+      document.getElementById("obra").textContent = actual.obra || "";
+    }
+
+    fetch("./datos.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("No se encontró datos.json");
+        return res.json();
+      })
+      .then((lista) => {
+        if (Array.isArray(lista) && lista.length > 0) {
+          pintar(lista);
+        } else {
+          pintar(respaldo);
+        }
+      })
+      .catch(() => pintar(respaldo));
   </script>
 </body>
 </html>
