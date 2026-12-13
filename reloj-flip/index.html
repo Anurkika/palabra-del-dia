@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reloj Flip · 800x480</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 800px;
+      height: 480px;
+      background: #ffffff;
+      color: #000000;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    .screen {
+      width: 800px;
+      height: 480px;
+      background: #ffffff;
+      padding: 18px 24px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Fila superior: Fecha a la izquierda, Batería a la derecha */
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 44px;
+    }
+
+    .date-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .date-divider {
+      width: 2px;
+      height: 28px;
+      background: #888888;
+    }
+
+    .cal-icon {
+      width: 26px;
+      height: 26px;
+      border: 2.5px solid #000000;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .cal-top {
+      height: 7px;
+      background: #000000;
+    }
+
+    .cal-body {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    .battery-box {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .battery-shell {
+      width: 72px;
+      height: 30px;
+      border: 3px solid #000000;
+      border-radius: 5px;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+    }
+
+    .battery-level {
+      height: 100%;
+      background: #000000;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      min-width: 44px;
+    }
+
+    .battery-cap {
+      width: 5px;
+      height: 14px;
+      background: #000000;
+      border-radius: 0 2px 2px 0;
+    }
+
+    /* Cuerpo principal: Reloj Flip izquierda + Tarjetas derecha */
+    .main-row {
+      height: 392px;
+      display: grid;
+      grid-template-columns: 452px 276px;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .flip-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .flip-card {
+      position: relative;
+      background: #171717;
+      color: #e6e6e6;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Línea horizontal central del reloj tipo flip */
+    .flip-card::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.22);
+      transform: translateY(-1px);
+    }
+
+    .flip-num {
+      font-size: 132px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      font-variant-numeric: tabular-nums;
+      z-index: 1;
+    }
+
+    .flip-ampm {
+      position: absolute;
+      left: 14px;
+      bottom: 12px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #b5b5b5;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    .flip-weekday {
+      position: absolute;
+      right: 14px;
+      bottom: 12px;
+      font-size: 20px;
+      font-weight: 700;
+      color: #dcdcdc;
+      text-transform: capitalize;
+      z-index: 1;
+    }
+
+    /* Columna derecha: Ciudad/Tiempo + Estancia/Ambiente */
+    .side-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .info-card {
+      border: 2px solid #000000;
+      border-radius: 10px;
+      padding: 12px 16px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .city-card {
+      flex: 1.35;
+    }
+
+    .city-name {
+      font-size: 20px;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .temp-main {
+      font-size: 48px;
+      font-weight: 800;
+      line-height: 1.05;
+      color: #000000;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .weather-sub {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .weather-cond {
+      font-size: 14px;
+      font-weight: 700;
+      color: #222222;
+    }
+
+    .weather-hl {
+      font-size: 15px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #000000;
+    }
+
+    .room-card {
+      flex: 0.9;
+    }
+
+    .room-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #000000;
+    }
+
+    .room-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      align-items: end;
+    }
+
+    .metric-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: #000000;
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #333333;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="screen">
+    <div class="top-row">
+      <div class="date-box">
+        <div class="cal-icon">
+          <div class="cal-top"></div>
+          <div class="cal-body" id="cal-dia-num"></div>
+        </div>
+        <div class="date-divider"></div>
+        <span id="fecha-es"></span>
+      </div>
+
+      <div class="battery-box" id="bloque-bateria">
+        <div class="battery-shell">
+          <div class="battery-level" id="bateria-barra">88%</div>
+        </div>
+        <div class="battery-cap"></div>
+      </div>
+    </div>
+
+    <div class="main-row">
+      <div class="flip-pair">
+        <div class="flip-card">
+          <span class="flip-num" id="hora-flip"></span>
+          <span class="flip-ampm" id="ampm-flip"></span>
+        </div>
+
+        <div class="flip-card">
+          <span class="flip-num" id="min-flip"></span>
+          <span class="flip-weekday" id="dia-flip"></span>
+        </div>
+      </div>
+
+      <div class="side-stack">
+        <div class="info-card city-card">
+          <div class="city-name" id="ciudad-nombre"></div>
+          <div class="temp-main" id="temp-actual"></div>
+          <div class="weather-sub">
+            <div class="weather-cond" id="estado-tiempo"></div>
+            <div class="weather-hl" id="max-min"></div>
+          </div>
+        </div>
+
+        <div class="info-card room-card">
+          <div class="room-title" id="titulo-estancia"></div>
+          <div class="room-metrics">
+            <div>
+              <div class="metric-val" id="temp-sala"></div>
+              <div class="metric-lbl" id="lbl-dato-1"></div>
+            </div>
+            <div>
+              <div class="metric-val" id="hum-sala"></div>
+              <div class="metric-lbl" id="lbl-dato-2"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Edita aquí tu ciudad y los textos que quieras mostrar (sin llamadas externas para ahorrar batería)
+    const CONFIG = {
+      ciudad: "Pamplona",
+      formato12Horas: false,       // false = formato 24h (17:15) | true = formato 12h (05:15 PM)
+      mostrarBateria: true,        // false si prefieres ocultar el icono de batería superior
+      bateriaPct: 88,
+      tempExterior: "12.5°",
+      estadoClima: "Despejado",
+      maxMin: "MÁX: 15.0° · MÍN: 4.0°",
+      tituloEstancia: "Estancia",
+      dato1Valor: "20.5°",
+      dato1Etiqueta: "TEMP",
+      dato2Valor: "55%",
+      dato2Etiqueta: "HUMEDAD"
+    };
+
+    const ahora = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const mesesCortosEs = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    const mesCorto = mesesCortosEs[ahora.getMonth()];
+    document.getElementById("cal-dia-num").textContent = ahora.getDate();
+    document.getElementById("fecha-es").textContent =
+      `${mesCorto} ${ahora.getDate()} ${ahora.getFullYear()}`;
+
+    const h24 = ahora.getHours();
+    const min = pad(ahora.getMinutes());
+    if (CONFIG.formato12Horas) {
+      const ampm = h24 >= 12 ? "PM" : "AM";
+      const h12 = h24 % 12 === 0 ? 12 : h24 % 12;
+      document.getElementById("hora-flip").textContent = pad(h12);
+      document.getElementById("ampm-flip").textContent = ampm;
+    } else {
+      document.getElementById("hora-flip").textContent = pad(h24);
+      document.getElementById("ampm-flip").textContent = "";
+    }
+    document.getElementById("min-flip").textContent = min;
+
+    const diaSemanaEs = ahora.toLocaleDateString("es-ES", { weekday: "long" });
+    document.getElementById("dia-flip").textContent = diaSemanaEs;
+
+    const bloqueBat = document.getElementById("bloque-bateria");
+    if (!CONFIG.mostrarBateria) {
+      bloqueBat.style.display = "none";
+    } else {
+      const pctBat = Math.max(0, Math.min(100, CONFIG.bateriaPct));
+      const barraBat = document.getElementById("bateria-barra");
+      barraBat.style.width = `${Math.max(58, pctBat)}%`;
+      barraBat.textContent = `${pctBat}%`;
+    }
+
+    document.getElementById("ciudad-nombre").textContent = CONFIG.ciudad;
+    document.getElementById("temp-actual").textContent = CONFIG.tempExterior;
+    document.getElementById("estado-tiempo").textContent = CONFIG.estadoClima;
+    document.getElementById("max-min").textContent = CONFIG.maxMin;
+
+    document.getElementById("titulo-estancia").textContent = CONFIG.tituloEstancia;
+    document.getElementById("temp-sala").textContent = CONFIG.dato1Valor;
+    document.getElementById("lbl-dato-1").textContent = CONFIG.dato1Etiqueta;
+    document.getElementById("hum-sala").textContent = CONFIG.dato2Valor;
+    document.getElementById("lbl-dato-2").textContent = CONFIG.dato2Etiqueta;
+  </script>
+</body>
+</html>
