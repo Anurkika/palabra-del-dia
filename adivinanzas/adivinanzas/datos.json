@@ -1,0 +1,92 @@
+[
+  {
+    "tipo": "Adivinanza",
+    "pregunta": "Tengo agujas pero no sé coser, tengo números pero no sé leer, y te digo la hora sin hablar. ¿Quién soy?",
+    "pista": "Me miras en la muñeca o en la pared.",
+    "respuesta": "El reloj"
+  },
+  {
+    "tipo": "Pregunta curiosa",
+    "pregunta": "Si pudieras hablar con un animal durante cinco minutos, ¿a cuál elegirías y qué le preguntarías primero?",
+    "pista": "Vale cualquier bicho real o inventado.",
+    "respuesta": "¡Respuesta libre!"
+  },
+  {
+    "tipo": "Acertijo",
+    "pregunta": "Un autobús sale con 5 niños. En la primera parada suben 3 y baja 1. En la segunda suben 2. ¿Cuántos niños hay ahora en el autobús?",
+    "pista": "Suma los que suben y resta los que bajan.",
+    "respuesta": "9 niños"
+  },
+  {
+    "tipo": "Adivinanza",
+    "pregunta": "Blanco por dentro, verde por fuera. Si quieres que te lo diga, espera. ¿Qué es?",
+    "pista": "Es una fruta muy fresca.",
+    "respuesta": "La pera"
+  },
+  {
+    "tipo": "Pregunta de imaginar",
+    "pregunta": "Si inventaras un sabor nuevo de helado para el verano, ¿de qué color sería y cómo lo llamarías?",
+    "pista": "Puede llevar tropezones mágicos.",
+    "respuesta": "¡Respuesta libre!"
+  },
+  {
+    "tipo": "Acertijo",
+    "pregunta": "¿Qué es lo que se hace más grande cuanto más le quitas?",
+    "pista": "Piensa en la tierra o en un calcetín viejo.",
+    "respuesta": "Un agujero"
+  },
+  {
+    "tipo": "Adivinanza",
+    "pregunta": "Vuelo de noche, duermo de día y nunca verás plumas en el ala mía. ¿Quién soy?",
+    "pista": "Me gusta mucho la oscuridad.",
+    "respuesta": "El murciélago"
+  },
+  {
+    "tipo": "Pregunta curiosa",
+    "pregunta": "¿Qué superpoder elegirías que solo durara diez minutos al día y para qué lo usarías?",
+    "pista": "Volar, hacerse invisible, hablar con plantas...",
+    "respuesta": "¡Respuesta libre!"
+  },
+  {
+    "tipo": "Acertijo",
+    "pregunta": "Tengo 4 patas por la mañana, 2 al mediodía y 3 por la tarde. Es un acertijo clásico: ¿de quién habla?",
+    "pista": "Piensa en las etapas de la vida de una persona.",
+    "respuesta": "El ser humano (gatea, camina, bastón)"
+  },
+  {
+    "tipo": "Adivinanza",
+    "pregunta": "Soy redondo como una pelota, boto cuando me tiran y en el patio siempre me buscan. ¿Qué soy?",
+    "pista": "A veces jugamos con los pies o con las manos.",
+    "respuesta": "El balón"
+  },
+  {
+    "tipo": "Pregunta de imaginar",
+    "pregunta": "Si construyeras una casa en lo alto de un árbol gigante, ¿qué tendría en la habitación secreta?",
+    "pista": "Un tobogán, una biblioteca, un mirador...",
+    "respuesta": "¡Respuesta libre!"
+  },
+  {
+    "tipo": "Acertijo",
+    "pregunta": "En una mesa hay 4 manzanas y te llevas 2. ¿Cuántas manzanas tienes tú?",
+    "pista": "Lee bien la última palabra.",
+    "respuesta": "2 manzanas"
+  },
+  {
+    "tipo": "Adivinanza",
+    "pregunta": "Camino sin tener pies, tengo hojas pero no soy árbol y guardo historias dentro. ¿Qué soy?",
+    "pista": "Me abres con las manos y me lees.",
+    "respuesta": "Un libro"
+  },
+  {
+    "tipo": "Pregunta curiosa",
+    "pregunta": "¿Cuál ha sido el momento más divertido de esta semana y por qué?",
+    "pista": "Puede ser un juego, una risa o algo rico que comiste.",
+    "respuesta": "¡Respuesta libre!"
+  },
+  {
+    "tipo": "Acertijo",
+    "pregunta": "¿Qué mes tiene 28 días?",
+    "pista": "No es trampa: mira todos los meses del año.",
+    "respuesta": "Todos los meses tienen al menos 28 días"
+  }
+]
