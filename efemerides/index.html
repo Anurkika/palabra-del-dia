@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Crónica del Día</title>
+  <title>La Gaceta Histórica</title>
   <style>
     * {
       box-sizing: border-box;
@@ -72,7 +72,7 @@
     }
 
     .year-heading {
-      font-size: 54px;
+      font-size: 52px;
       font-weight: 700;
       line-height: 1.05;
       margin-bottom: 16px;
@@ -119,6 +119,8 @@
     const hoy = new Date();
     const mes = String(hoy.getMonth() + 1).padStart(2, "0");
     const dia = String(hoy.getDate()).padStart(2, "0");
+    const inicioAno = new Date(hoy.getFullYear(), 0, 0);
+    const diaDelAno = Math.floor((hoy - inicioAno) / 86400000);
 
     document.getElementById("fecha-hoy").textContent = hoy.toLocaleDateString("es-ES", {
       day: "numeric",
@@ -126,32 +128,41 @@
       year: "numeric"
     });
 
-    function mostrarRespaldo() {
-      document.getElementById("anio").textContent = "1901";
-      document.getElementById("efemeride").textContent =
-        "Guglielmo Marconi recibe la primera señal transatlántica de radio sin hilos entre Cornualles y Terranova.";
+    const respaldos = [
+      { year: 1901, text: "Guglielmo Marconi recibe la primera señal transatlántica de radio sin hilos entre Cornualles y Terranova." },
+      { year: 1455, text: "Johannes Gutenberg completa en Maguncia la impresión de la Biblia de 42 líneas con tipos móviles." },
+      { year: 1969, text: "La misión Apolo 11 logra el primer alunizaje tripulado de la historia en el Mar de la Tranquilidad." },
+      { year: 1876, text: "Alexander Graham Bell realiza la primera transmisión telefónica inteligible a través de un cable." },
+      { year: 1928, text: "Alexander Fleming observa en su laboratorio el efecto antibacteriano del hongo Penicillium notatum." }
+    ];
+
+    function pintar(year, text, origen) {
+      document.getElementById("anio").textContent =
+        year < 0 ? `${Math.abs(year)} a. C.` : `Año ${year}`;
+      document.getElementById("efemeride").textContent = text;
+      document.getElementById("fuente").textContent = origen;
     }
 
     async function cargarEfemeride() {
       const url = `https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mes}/${dia}`;
       try {
         const respuesta = await fetch(url);
-        if (!respuesta.ok) throw new Error("Error de red");
+        if (!respuesta.ok) throw new Error("Error HTTP");
         const datos = await respuesta.json();
-        const eventos = (datos.events || []).filter(
-          (ev) => ev.text && ev.text.length >= 45 && ev.text.length <= 240
+
+        const adecuados = (datos.events || []).filter(
+          (ev) => ev.text && ev.text.length >= 50 && ev.text.length <= 220
         );
-        const lista = eventos.length > 0 ? eventos : (datos.events || []);
+        const lista = adecuados.length > 0 ? adecuados : (datos.events || []);
         if (lista.length === 0) throw new Error("Sin eventos");
 
-        const indice = (hoy.getFullYear() * 31 + hoy.getDate()) % lista.length;
+        const indice = (hoy.getFullYear() * 37 + diaDelAno) % lista.length;
         const elegido = lista[indice];
 
-        document.getElementById("anio").textContent =
-          elegido.year < 0 ? `${Math.abs(elegido.year)} a. C.` : `Año ${elegido.year}`;
-        document.getElementById("efemeride").textContent = elegido.text;
+        pintar(elegido.year, elegido.text, "Wikipedia · Tal día como hoy");
       } catch (e) {
-        mostrarRespaldo();
+        const ref = respaldos[diaDelAno % respaldos.length];
+        pintar(ref.year, ref.text, "Archivo Histórico · Respaldo");
       }
     }
 
