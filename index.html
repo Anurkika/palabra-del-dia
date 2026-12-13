@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Palabra del día</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 800px;
+      height: 480px;
+      background: #ffffff;
+      color: #000000;
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+
+    .card {
+      width: 100%;
+      height: 100%;
+      padding: 36px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 4px solid #000000;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 12px;
+    }
+
+    .main {
+      margin: auto 0;
+    }
+
+    .word {
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+
+    .pos {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 16px;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    .definition {
+      font-size: 25px;
+      line-height: 1.35;
+      margin-bottom: 24px;
+    }
+
+    .example {
+      font-size: 21px;
+      line-height: 1.35;
+      font-style: italic;
+      border-left: 4px solid #000000;
+      padding-left: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <span>Palabra del día</span>
+      <span id="fecha"></span>
+    </div>
+
+    <div class="main">
+      <div class="word" id="palabra"></div>
+      <div class="pos" id="categoria"></div>
+      <div class="definition" id="definicion"></div>
+      <div class="example" id="ejemplo"></div>
+    </div>
+  </div>
+
+  <script>
+    const palabras = [
+      {
+        palabra: "arrebol",
+        categoria: "s. m.",
+        definicion: "Color rojo de las nubes iluminadas por los rayos del sol.",
+        ejemplo: "«Al caer la tarde, el cielo se tiñó de un arrebol intenso sobre los tejados.»"
+      },
+      {
+        palabra: "serendipia",
+        categoria: "s. f.",
+        definicion: "Hallazgo valioso que se produce de manera accidental o casual.",
+        ejemplo: "«Encontrar aquel libro olvidado en la estantería fue pura serendipia.»"
+      },
+      {
+        palabra: "ineluctable",
+        categoria: "adj.",
+        definicion: "Contra lo que no puede lucharse o que no se puede evitar.",
+        ejemplo: "«El paso del tiempo avanza con una calma ineluctable.»"
+      },
+      {
+        palabra: "limerencia",
+        categoria: "s. f.",
+        definicion: "Estado mental involuntario de atracción romántica profunda hacia otra persona.",
+        ejemplo: "«Durante meses vivió sumido en una silenciosa limerencia.»"
+      },
+      {
+        palabra: "perenne",
+        categoria: "adj.",
+        definicion: "Continuo, incesante, que no tiene intermisión o dura todo el año.",
+        ejemplo: "«Conservaba una curiosidad perenne por aprender cosas nuevas.»"
+      }
+    ];
+
+    const hoy = new Date();
+    const inicioAno = new Date(hoy.getFullYear(), 0, 0);
+    const diaDelAno = Math.floor((hoy - inicioAno) / 86400000);
+    const item = palabras[diaDelAno % palabras.length];
+
+    document.getElementById("fecha").textContent = hoy.toLocaleDateString("es-ES", {
+      day: "2-digit",
+      month: "short"
+    });
+    document.getElementById("palabra").textContent = item.palabra;
+    document.getElementById("categoria").textContent = item.categoria;
+    document.getElementById("definicion").textContent = item.definicion;
+    document.getElementById("ejemplo").textContent = item.ejemplo;
+  </script>
+</body>
+</html>
