@@ -84,7 +84,7 @@
     </div>
 
     <div class="main">
-      <div class="word" id="palabra"></div>
+      <div class="word" id="palabra">Cargando...</div>
       <div class="pos" id="categoria"></div>
       <div class="definition" id="definicion"></div>
       <div class="example" id="ejemplo"></div>
@@ -92,52 +92,45 @@
   </div>
 
   <script>
-    const palabras = [
+    const respaldo = [
       {
         palabra: "arrebol",
         categoria: "s. m.",
         definicion: "Color rojo de las nubes iluminadas por los rayos del sol.",
         ejemplo: "«Al caer la tarde, el cielo se tiñó de un arrebol intenso sobre los tejados.»"
-      },
-      {
-        palabra: "serendipia",
-        categoria: "s. f.",
-        definicion: "Hallazgo valioso que se produce de manera accidental o casual.",
-        ejemplo: "«Encontrar aquel libro olvidado en la estantería fue pura serendipia.»"
-      },
-      {
-        palabra: "ineluctable",
-        categoria: "adj.",
-        definicion: "Contra lo que no puede lucharse o que no se puede evitar.",
-        ejemplo: "«El paso del tiempo avanza con una calma ineluctable.»"
-      },
-      {
-        palabra: "limerencia",
-        categoria: "s. f.",
-        definicion: "Estado mental involuntario de atracción romántica profunda hacia otra persona.",
-        ejemplo: "«Durante meses vivió sumido en una silenciosa limerencia.»"
-      },
-      {
-        palabra: "perenne",
-        categoria: "adj.",
-        definicion: "Continuo, incesante, que no tiene intermisión o dura todo el año.",
-        ejemplo: "«Conservaba una curiosidad perenne por aprender cosas nuevas.»"
       }
     ];
 
     const hoy = new Date();
     const inicioAno = new Date(hoy.getFullYear(), 0, 0);
     const diaDelAno = Math.floor((hoy - inicioAno) / 86400000);
-    const item = palabras[diaDelAno % palabras.length];
 
     document.getElementById("fecha").textContent = hoy.toLocaleDateString("es-ES", {
       day: "2-digit",
       month: "short"
     });
-    document.getElementById("palabra").textContent = item.palabra;
-    document.getElementById("categoria").textContent = item.categoria;
-    document.getElementById("definicion").textContent = item.definicion;
-    document.getElementById("ejemplo").textContent = item.ejemplo;
+
+    function pintar(lista) {
+      const item = lista[diaDelAno % lista.length];
+      document.getElementById("palabra").textContent = item.palabra;
+      document.getElementById("categoria").textContent = item.categoria;
+      document.getElementById("definicion").textContent = item.definicion;
+      document.getElementById("ejemplo").textContent = item.ejemplo;
+    }
+
+    fetch("./datos.json")
+      .then((res) => {
+        if (!res.ok) throw new Error("No se encontró datos.json");
+        return res.json();
+      })
+      .then((lista) => {
+        if (Array.isArray(lista) && lista.length > 0) {
+          pintar(lista);
+        } else {
+          pintar(respaldo);
+        }
+      })
+      .catch(() => pintar(respaldo));
   </script>
 </body>
 </html>
