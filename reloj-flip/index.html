@@ -1,7 +1,7 @@
 // Edita aquí tu ciudad y los datos que quieras mostrar
     const CONFIG = {
-      ciudad: "tu ciudad",
-      zonaHoraria: "Europe/Madrid",
+      ciudad: "Zizur Mayor",
+      offsetHoras: 17,             // Ajusta las horas si el reloj sale adelantado o atrasado
       formato12Horas: false,       // false = 24h | true = 12h (AM/PM)
       mostrarBateria: true,
       bateriaPct: 88,
@@ -15,36 +15,22 @@
       dato2Etiqueta: "HUMEDAD"
     };
 
-    const ahora = new Date();
+    const ahora = new Date(Date.now() + CONFIG.offsetHoras * 3600 * 1000);
     const pad = (n) => String(n).padStart(2, "0");
 
-    // Extraer hora y fecha exactas en la zona horaria indicada
-    const partesHora = new Intl.DateTimeFormat("es-ES", {
-      timeZone: CONFIG.zonaHoraria,
-      hour: "2-digit",
-      minute: "2-digit",
-      hour12: false
-    }).formatToParts(ahora);
+    const mesesCortosEs = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
+    const diasSemanaEs = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
 
-    const h24 = parseInt(partesHora.find((p) => p.type === "hour").value, 10);
-    const min = partesHora.find((p) => p.type === "minute").value;
-
-    const partesFecha = new Intl.DateTimeFormat("es-ES", {
-      timeZone: CONFIG.zonaHoraria,
-      day: "numeric",
-      month: "short",
-      year: "numeric",
-      weekday: "long"
-    }).formatToParts(ahora);
-
-    const diaNum = parseInt(partesFecha.find((p) => p.type === "day").value, 10);
-    const mesCortoRaw = partesFecha.find((p) => p.type === "month").value.replace(".", "");
-    const mesCorto = mesCortoRaw.charAt(0).toUpperCase() + mesCortoRaw.slice(1);
-    const anio = partesFecha.find((p) => p.type === "year").value;
-    const diaSemanaEs = partesFecha.find((p) => p.type === "weekday").value;
+    const diaNum = ahora.getUTCDate();
+    const mesCorto = mesesCortosEs[ahora.getUTCMonth()];
+    const anio = ahora.getUTCFullYear();
+    const diaSemanaEs = diasSemanaEs[ahora.getUTCDay()];
 
     document.getElementById("cal-dia-num").textContent = diaNum;
     document.getElementById("fecha-es").textContent = `${mesCorto} ${diaNum} ${anio}`;
+
+    const h24 = ahora.getUTCHours();
+    const min = pad(ahora.getUTCMinutes());
 
     if (CONFIG.formato12Horas) {
       const ampm = h24 >= 12 ? "PM" : "AM";
@@ -55,5 +41,6 @@
       document.getElementById("hora-flip").textContent = pad(h24);
       document.getElementById("ampm-flip").textContent = "";
     }
+
     document.getElementById("min-flip").textContent = min;
     document.getElementById("dia-flip").textContent = diaSemanaEs;
