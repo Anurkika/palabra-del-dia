@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -169,7 +170,7 @@
         </section>
 
         <section class="box">
-          <div class="tag">Wikipedia</div>
+          <div class="tag">Tal día como hoy</div>
           <div>
             <div class="wiki-title" id="wiki-titulo"></div>
             <p class="wiki-text" id="wiki-texto"></p>
@@ -192,8 +193,8 @@
         definicion: "Serenidad, seguridad y firmeza en el modo de obrar o hablar.",
         cita: "«No es más fuerte quien más grita, sino quien conserva el rumbo cuando todo se agita.»",
         autor: "— Séneca",
-        wikiTitulo: "Efecto Zeigarnik",
-        wikiTexto: "Fenómeno psicológico por el que las tareas inconclusas o interrumpidas suelen recordarse con mayor facilidad que las ya completadas."
+        efemerideTitulo: "Primeros premios Nobel",
+        efemerideTexto: "En 1901 se entregaron por primera vez los premios Nobel en Estocolmo y Oslo."
       },
       {
         palabra: "Perenne",
@@ -201,8 +202,8 @@
         definicion: "Continuo, incesante o que dura mucho tiempo sin interrupción.",
         cita: "«Lo esencial suele ser invisible a los ojos apresurados.»",
         autor: "— Antoine de Saint-Exupéry",
-        wikiTitulo: "Tinta electrónica (E Ink)",
-        wikiTexto: "Tecnología de visualización que imita la apariencia de la tinta sobre el papel y solo consume energía relevante al cambiar de imagen."
+        efemerideTitulo: "Primer vuelo de los hermanos Wright",
+        efemerideTexto: "En 1903 realizaron en Kitty Hawk los primeros vuelos controlados y motorizados con un avión."
       },
       {
         palabra: "Dilucidar",
@@ -210,8 +211,8 @@
         definicion: "Aclarar o explicar un asunto confuso hasta dejarlo comprensible.",
         cita: "«La paciencia ordena lo que la prisa mezcla.»",
         autor: "— Baltasar Gracián",
-        wikiTitulo: "Memoria declarativa",
-        wikiTexto: "Sistema de memoria a largo plazo que almacena hechos y eventos conscientes, subdividido en memoria episódica y semántica."
+        efemerideTitulo: "Llegada del Apolo 17 a la Luna",
+        efemerideTexto: "En 1972 el módulo lunar Challenger alunizó en el valle de Taurus-Littrow en la última misión tripulada a la Luna."
       }
     ];
 
@@ -236,8 +237,8 @@
     document.getElementById("palabra-def").textContent = item.definicion;
     document.getElementById("cita-texto").textContent = item.cita;
     document.getElementById("cita-autor").textContent = item.autor;
-    document.getElementById("wiki-titulo").textContent = item.wikiTitulo;
-    document.getElementById("wiki-texto").textContent = item.wikiTexto;
+    document.getElementById("wiki-titulo").textContent = item.efemerideTitulo;
+    document.getElementById("wiki-texto").textContent = item.efemerideTexto;
   </script>
 </body>
 </html>
