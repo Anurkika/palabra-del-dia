@@ -183,7 +183,7 @@
           <div class="tag">Tal día como hoy</div>
           <div>
             <div class="wiki-title" id="wiki-titulo">Efeméride</div>
-            <p class="wiki-text" id="wiki-texto">Probando rutas de efemérides...</p>
+            <p class="wiki-text" id="wiki-texto">Consultando archivo histórico...</p>
           </div>
         </section>
       </div>
@@ -204,16 +204,16 @@
         "../citas/citas.json",
         "../citas/datos.json",
         "../citas.json"
-      ],
-      urlsEfemerides: [
-        "../efem\u00e9rides/datos.json",
-        "../efem\u00e9rides/efemerides.json",
-        "../efem\u00e9rides/efem\u00e9rides.json",
-        "../efemerides/datos.json",
-        "../efemerides/efemerides.json",
-        "../efemerides.json"
       ]
     };
+
+    const respaldosEfemerides = [
+      { year: 1901, text: "Guglielmo Marconi recibe la primera señal transatlántica de radio sin hilos entre Cornualles y Terranova." },
+      { year: 1455, text: "Johannes Gutenberg completa en Maguncia la impresión de la Biblia de 42 líneas con tipos móviles." },
+      { year: 1969, text: "La misión Apolo 11 logra el primer alunizaje tripulado de la historia en el Mar de la Tranquilidad." },
+      { year: 1876, text: "Alexander Graham Bell realiza la primera transmisión telefónica inteligible a través de un cable." },
+      { year: 1928, text: "Alexander Fleming observa en su laboratorio el efecto antibacteriano del hongo Penicillium notatum." }
+    ];
 
     const ahora = new Date(Date.now() + CONFIG.offsetHoras * 3600 * 1000);
     const dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
@@ -268,6 +268,39 @@
       return obra.trim().replace(/^[·•\-–—|\s]+/, "").trim();
     }
 
+    function formatearAnio(year) {
+      if (typeof year !== "number") return "Efeméride";
+      return year < 0 ? `${Math.abs(year)} a. C.` : `Año ${year}`;
+    }
+
+    async function cargarEfemeride() {
+      const mes = String(ahora.getUTCMonth() + 1).padStart(2, "0");
+      const dia = String(ahora.getUTCDate()).padStart(2, "0");
+      const url = `https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mes}/${dia}`;
+
+      try {
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Error HTTP");
+        const datos = await resp.json();
+
+        const adecuados = (datos.events || []).filter(
+          (ev) => ev.text && ev.text.length >= 50 && ev.text.length <= 220
+        );
+        const lista = adecuados.length > 0 ? adecuados : (datos.events || []);
+        if (lista.length === 0) throw new Error("Sin eventos");
+
+        const indice = (ahora.getUTCFullYear() * 37 + diaDelAnio) % lista.length;
+        const elegido = lista[indice];
+
+        document.getElementById("wiki-titulo").textContent = formatearAnio(elegido.year);
+        document.getElementById("wiki-texto").textContent = elegido.text;
+      } catch (e) {
+        const ref = respaldosEfemerides[diaDelAnio % respaldosEfemerides.length];
+        document.getElementById("wiki-titulo").textContent = formatearAnio(ref.year);
+        document.getElementById("wiki-texto").textContent = ref.text;
+      }
+    }
+
     (async () => {
       const resPalabras = await cargarPrimeroValido(CONFIG.urlsPalabras);
       const p = obtenerEntrada(resPalabras.datos, diaDelAnio);
@@ -300,16 +333,7 @@
         document.getElementById("cita-texto").textContent = resCitas.fallos.join(" | ");
       }
 
-      const resEfemerides = await cargarPrimeroValido(CONFIG.urlsEfemerides);
-      const e = obtenerEntrada(resEfemerides.datos, diaDelAnio);
-      if (e) {
-        document.getElementById("wiki-titulo").textContent =
-          e.titulo || e.título || e.evento || (e.anio ? `Año ${e.anio}` : (e.año ? `Año ${e.año}` : "Efeméride"));
-        document.getElementById("wiki-texto").textContent =
-          e.efemeride || e.efeméride || e.texto || e.descripcion || e.descripción || e.hecho || "";
-      } else {
-        document.getElementById("wiki-texto").textContent = resEfemerides.fallos.join(" | ");
-      }
+      await cargarEfemeride();
     })();
   </script>
 </body>
