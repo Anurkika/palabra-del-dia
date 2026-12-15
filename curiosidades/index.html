@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¿Sabías qué? · 800x480</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 800px;
+      height: 480px;
+      background: #ffffff;
+      color: #000000;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    .panel {
+      width: 800px;
+      height: 480px;
+      background: #ffffff;
+      border: 4px solid #000000;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #000000;
+      font-size: 17px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .badge {
+      background: #000000;
+      color: #ffffff;
+      padding: 4px 12px;
+      font-size: 14px;
+      letter-spacing: 0.06em;
+    }
+
+    .card {
+      flex: 1;
+      margin: 16px 0;
+      border: 3px solid #000000;
+      padding: 22px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tag {
+      background: #000000;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+    }
+
+    .icon {
+      font-size: 28px;
+      font-weight: 900;
+      border: 2.5px solid #000000;
+      width: 42px;
+      height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .fact-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 10px 4px;
+    }
+
+    .fact-text {
+      font-size: 31px;
+      font-weight: 800;
+      line-height: 1.24;
+      color: #000000;
+    }
+
+    .fact-text.medium {
+      font-size: 26px;
+      line-height: 1.25;
+    }
+
+    .fact-text.long {
+      font-size: 22px;
+      line-height: 1.26;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #222222;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <header class="header">
+      <span id="fecha-panel"></span>
+      <span class="badge">CURIOSIDAD DEL DÍA</span>
+    </header>
+
+    <main class="card">
+      <div class="top-row">
+        <span class="tag">¿Sabías qué...?</span>
+        <span class="icon">?</span>
+      </div>
+
+      <div class="fact-wrap">
+        <p class="fact-text" id="curiosidad-texto">Cargando curiosidad del día...</p>
+      </div>
+
+      <div class="footer">
+        <span id="fuente-estado">Dato diario</span>
+        <span>800×480</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const OFFSET_HORAS = 1;
+    const ahora = new Date(Date.now() + OFFSET_HORAS * 3600 * 1000);
+    const dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+
+    const fechaISO = ahora.toISOString().slice(0, 10);
+    document.getElementById("fecha-panel").textContent =
+      `${dias[ahora.getUTCDay()]}, ${ahora.getUTCDate()} de ${meses[ahora.getUTCMonth()]} de ${ahora.getUTCFullYear()}`;
+
+    const respaldos = [
+      "Los pulpos tienen tres corazones, nueve cerebros y la sangre de color azul debido al cobre que transporta su oxígeno.",
+      "La miel natural nunca caduca: se han encontrado vasijas de miel comestible de más de tres mil años en tumbas egipcias.",
+      "Las nutrias marinas se dan la mano mientras duermen flotando en el agua para que la corriente no las separe.",
+      "Un día en Venus dura más que un año venusiano: tarda más en girar sobre sí mismo que en dar una vuelta al Sol.",
+      "Las abejas pueden reconocer rostros humanos de forma similar a como lo hacemos nosotros.",
+      "El corazón de una ballena azul es tan grande que una persona podría nadar por sus arterias principales.",
+      "Los flamencos no nacen rosas: su plumaje adquiere ese color por los pigmentos de las algas y crustáceos que comen.",
+      "En Suiza es ilegal tener una sola cobaya porque son animales muy sociales y sufren si viven sin compañía.",
+      "Los árboles de un bosque se comunican y comparten nutrientes bajo tierra a través de una red de hongos en sus raíces.",
+      "El sonido viaja unas cuatro veces más rápido en el agua que en el aire."
+    ];
+
+    function aplicarTexto(texto, origen) {
+      const el = document.getElementById("curiosidad-texto");
+      el.textContent = texto;
+      el.classList.remove("medium", "long");
+      if (texto.length > 175) {
+        el.classList.add("long");
+      } else if (texto.length > 115) {
+        el.classList.add("medium");
+      }
+      document.getElementById("fuente-estado").textContent = origen;
+    }
+
+    async function traducirAlEspanol(textoIngles) {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(textoIngles)}&langpair=en|es`;
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) throw new Error("Fallo en traducción");
+      const data = await resp.json();
+      const traducido = data?.responseData?.translatedText;
+      if (!traducido || traducido.includes("MYMEMORY WARNING")) {
+        throw new Error("Cuota de traducción agotada");
+      }
+      return traducido;
+    }
+
+    async function cargarCuriosidad() {
+      const params = new URLSearchParams(window.location.search);
+      const forzarNueva = params.get("nueva") === "1";
+      const claveCache = `curiosidad_${fechaISO}`;
+
+      if (!forzarNueva) {
+        const guardada = localStorage.getItem(claveCache);
+        if (guardada) {
+          aplicarTexto(guardada, "Dato del día");
+          return;
+        }
+      }
+
+      const endpoint = forzarNueva
+        ? "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en"
+        : "https://uselessfacts.jsph.pl/api/v2/facts/today?language=en";
+
+      try {
+        const resp = await fetch(endpoint, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Fallo en API de curiosidades");
+        const data = await resp.json();
+        const textoEn = (data?.text || "").trim();
+        if (!textoEn || textoEn.length > 260) throw new Error("Texto vacío o demasiado largo");
+
+        const textoEs = await traducirAlEspanol(textoEn);
+        localStorage.setItem(claveCache, textoEs);
+        aplicarTexto(textoEs, "Dato del día · Traducido");
+      } catch (e) {
+        const inicioAnio = Date.UTC(ahora.getUTCFullYear(), 0, 1);
+        const hoyUtc = Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate());
+        const diaDelAnio = Math.floor((hoyUtc - inicioAnio) / 86400000);
+        const fallback = respaldos[diaDelAnio % respaldos.length];
+        aplicarTexto(fallback, "Dato del día");
+      }
+    }
+
+    cargarCuriosidad();
+  </script>
+</body>
+</html>
