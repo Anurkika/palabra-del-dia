@@ -25,7 +25,7 @@
       height: 480px;
       background: #ffffff;
       border: 4px solid #000000;
-      padding: 14px 18px;
+      padding: 16px 20px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -35,33 +35,33 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 8px;
+      padding-bottom: 9px;
       border-bottom: 3px solid #000000;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
     }
 
     .badge {
       background: #000000;
       color: #ffffff;
       padding: 3px 10px;
-      font-size: 14px;
-      letter-spacing: 0.05em;
+      font-size: 13px;
+      letter-spacing: 0.06em;
     }
 
     .grid {
-      height: 414px;
+      height: 408px;
       display: grid;
-      grid-template-columns: 325px 1fr;
-      gap: 14px;
+      grid-template-columns: 330px 1fr;
+      gap: 16px;
       align-items: stretch;
     }
 
     .box {
       border: 2.5px solid #000000;
-      padding: 11px 14px;
+      padding: 12px 15px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
@@ -74,25 +74,25 @@
       align-self: flex-start;
       background: #000000;
       color: #ffffff;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       padding: 2px 8px;
       margin-bottom: 6px;
     }
 
     .word-main {
-      font-size: 42px;
+      font-size: 38px;
       font-weight: 900;
-      line-height: 1.02;
+      line-height: 1.04;
       letter-spacing: -0.02em;
       margin-bottom: 4px;
       word-break: break-word;
     }
 
     .word-meta {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       font-style: italic;
       color: #222222;
@@ -102,54 +102,66 @@
     .word-def {
       font-size: 19px;
       font-weight: 600;
-      line-height: 1.22;
+      line-height: 1.24;
       color: #000000;
       margin-bottom: 6px;
     }
 
     .word-example {
-      font-size: 15.5px;
-      font-weight: 500;
-      line-height: 1.2;
-      color: #111111;
-      border-top: 1.5px solid #000000;
-      padding-top: 6px;
-    }
-
-    .right-col {
-      display: grid;
-      grid-template-rows: 1fr 1.18fr;
-      gap: 10px;
-      height: 100%;
-    }
-
-    .quote-text {
       font-size: 24px;
       font-weight: 700;
       line-height: 1.2;
       color: #000000;
+      border-top: 1.5px solid #000000;
+      padding-top: 7px;
+    }
+
+    .right-col {
+      display: grid;
+      grid-template-rows: 0.92fr 1.25fr;
+      gap: 12px;
+      height: 100%;
+    }
+
+    .quote-text {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #000000;
     }
 
     .quote-author {
-      font-size: 16px;
+      font-size: 15px;
       font-weight: 800;
       text-align: right;
       color: #000000;
       margin-top: 6px;
     }
 
+    .wiki-box {
+      justify-content: flex-start;
+    }
+
+    .wiki-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
     .wiki-title {
-      font-size: 21px;
+      font-size: 36px;
       font-weight: 900;
-      line-height: 1.15;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
       color: #000000;
-      margin-bottom: 4px;
     }
 
     .wiki-text {
-      font-size: 16.5px;
+      font-size: 19px;
       font-weight: 500;
-      line-height: 1.22;
+      line-height: 1.25;
       color: #000000;
     }
   </style>
@@ -179,9 +191,9 @@
           <div class="quote-author" id="cita-autor"></div>
         </section>
 
-        <section class="box">
+        <section class="box wiki-box">
           <div class="tag">Tal día como hoy</div>
-          <div>
+          <div class="wiki-content">
             <div class="wiki-title" id="wiki-titulo">Efeméride</div>
             <p class="wiki-text" id="wiki-texto">Consultando archivo histórico...</p>
           </div>
