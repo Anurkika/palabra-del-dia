@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cena del día · 800x480</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 800px;
+      height: 480px;
+      background: #ffffff;
+      color: #000000;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+    .panel {
+      width: 800px;
+      height: 480px;
+      border: 4px solid #000000;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #000000;
+      font-size: 17px;
+      font-weight: 900;
+      text-transform: uppercase;
+    }
+    .badge {
+      background: #000000;
+      color: #ffffff;
+      padding: 4px 12px;
+      font-size: 14px;
+    }
+    .card {
+      flex: 1;
+      margin: 16px 0;
+      border: 3px solid #000000;
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .meta {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .title {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1.15;
+      text-align: center;
+    }
+    .title.medium { font-size: 29px; }
+    .title.long { font-size: 23px; }
+    .ingredients {
+      border-top: 2px solid #000000;
+      padding-top: 14px;
+      font-size: 21px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <div class="panel">
+    <header class="header">
+      <span id="fecha-panel"></span>
+      <span class="badge">CENA DEL DÍA</span>
+    </header>
+    <main class="card">
+      <div class="meta" id="categoria-cena">Sugerencia rápida</div>
+      <div class="title" id="titulo-cena">Cargando cena...</div>
+      <div class="ingredients" id="ingredientes-cena"></div>
+      <div class="footer">
+        <span id="estado-cena">Preparando</span>
+        <span>800×480</span>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const OFFSET_HORAS = 1;
+    const ahora = new Date(Date.now() + OFFSET_HORAS * 3600 * 1000);
+    const fechaISO = ahora.toISOString().slice(0, 10);
+    document.getElementById("fecha-panel").textContent = fechaISO;
+
+    const respaldos = [
+      { titulo: "Tortilla francesa con ensalada de tomate", ingredientes: "Huevos · Tomate · Aceite de oliva · Pan" },
+      { titulo: "Crema de calabacín con picatostes", ingredientes: "Calabacín · Cebolla · Queso rallado · Pan" },
+      { titulo: "Revuelto de champiñones y ajo", ingredientes: "Champiñones · Huevos · Ajo · Perejil" },
+      { titulo: "Merluza al papillote con verduras", ingredientes: "Merluza · Zanahoria · Calabacín · Limón" },
+      { titulo: "Tostas de aguacate y huevo poché", ingredientes: "Pan integral · Aguacate · Huevos · Sésamo" }
+    ];
+
+    async function traducir(texto) {
+      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(texto)}&langpair=en|es`;
+      const r = await fetch(url, { cache: "no-store" });
+      if (!r.ok) throw new Error("Error traducción");
+      const j = await r.json();
+      const out = j?.responseData?.translatedText;
+      if (!out || out.includes("MYMEMORY WARNING")) throw new Error("Sin cuota");
+      return out;
+    }
+
+    function pintar(datos, estado) {
+      const el = document.getElementById("titulo-cena");
+      el.textContent = datos.titulo;
+      el.classList.remove("medium", "long");
+      if (datos.titulo.length > 58) el.classList.add("long");
+      else if (datos.titulo.length > 36) el.classList.add("medium");
+      document.getElementById("categoria-cena").textContent = datos.categoria || "Idea de cena";
+      document.getElementById("ingredientes-cena").textContent = datos.ingredientes;
+      document.getElementById("estado-cena").textContent = estado;
+    }
+
+    async function cargarCena() {
+      const forzar = new URLSearchParams(location.search).get("nueva") === "1";
+      const clave = `cena_${fechaISO}`;
+      if (!forzar) {
+        const cache = localStorage.getItem(clave);
+        if (cache) return pintar(JSON.parse(cache), "Guardada hoy");
+      }
+
+      try {
+        let meal = null;
+        for (let i = 0; i < 4; i++) {
+          const r = await fetch("https://www.themealdb.com/api/json/v1/1/random.php", { cache: "no-store" });
+          const j = await r.json();
+          const m = j?.meals?.[0];
+          if (m && m.strCategory !== "Dessert") { meal = m; break; }
+        }
+        if (!meal) throw new Error("Sin plato apto");
+
+        const ings = [];
+        for (let i = 1; i <= 4; i++) {
+          const ing = (meal[`strIngredient${i}`] || "").trim();
+          if (ing) ings.push(ing);
+        }
+        const tituloEs = await traducir(meal.strMeal);
+        const ingsEs = ings.length ? await traducir(ings.join(" · ")) : "Ingredientes básicos";
+        const payload = { titulo: tituloEs, categoria: meal.strCategory, ingredientes: ingsEs };
+        localStorage.setItem(clave, JSON.stringify(payload));
+        pintar(payload, "TheMealDB · Traducido");
+      } catch (_) {
+        const idx = fechaISO.split("-").reduce((a, b) => a + Number(b), 0) % respaldos.length;
+        pintar({ ...respaldos[idx], categoria: "Respaldo casero" }, "Lista local");
+      }
+    }
+
+    cargarCena();
+  </script>
+</body>
+</html>
