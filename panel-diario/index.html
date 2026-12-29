@@ -213,27 +213,27 @@
       <section class="box">
         <div>
           <div class="tag">Palabra del día</div>
-          <div class="word-main" id="palabra">Sin datos</div>
-          <div class="word-meta" id="palabra-tipo"></div>
-          <div class="word-def" id="palabra-def">Probando rutas de palabras...</div>
+          <div class="word-main" id="palabra">Respiro</div>
+          <div class="word-meta" id="palabra-tipo">s. m.</div>
+          <div class="word-def" id="palabra-def">Pausa breve para descansar o tomar aire.</div>
         </div>
-        <div class="word-example" id="palabra-ejemplo" style="display:none;"></div>
+        <div class="word-example" id="palabra-ejemplo">«Un respiro antes de seguir.»</div>
       </section>
 
       <div class="right-col">
         <section class="box">
           <div class="tag">Cita del día</div>
-          <p class="quote-text" id="cita-texto">Probando rutas de citas...</p>
-          <div class="quote-author" id="cita-autor"></div>
+          <p class="quote-text" id="cita-texto">Haz lo que puedas, con lo que tengas, donde estés.</p>
+          <div class="quote-author" id="cita-autor">— Theodore Roosevelt</div>
         </section>
 
         <section class="box wiki-box">
           <div class="wiki-head">
             <div class="tag">Tal día como hoy</div>
-            <div class="wiki-title" id="wiki-titulo">Efeméride</div>
+            <div class="wiki-title" id="wiki-titulo">Año 1901</div>
           </div>
           <div class="wiki-content">
-            <p class="wiki-text" id="wiki-texto">Consultando archivo histórico...</p>
+            <p class="wiki-text" id="wiki-texto">Guglielmo Marconi recibe la primera señal transatlántica de radio sin hilos entre Cornualles y Terranova.</p>
           </div>
         </section>
       </div>
@@ -243,24 +243,32 @@
   <script>
     const CONFIG = {
       offsetHoras: 1,
-      timeoutMs: 4000,
+      timeoutMs: 3500,
       urlsPalabras: [
+        "../datos.json",
         "../palabras/datos.json",
         "../palabras/palabras.json",
-        "../datos.json",
-        "../palabras.json",
-        "./palabras.json",
-        "./datos.json"
+        "../palabras.json"
       ],
       urlsCitas: [
-        "../citas/datos.json",
-        "../citas/citas.json",
         "../citas/citas/datos.json",
-        "../citas.json",
-        "./citas.json",
-        "./datos.json"
+        "../citas/citas.json",
+        "../citas/datos.json",
+        "../citas.json"
       ]
     };
+
+    const respaldosPalabras = [
+      { palabra: "Acaso", categoria: "adv. / s. m.", definicion: "Quizá, tal vez; o casualidad, contingencia.", ejemplo: "«No era acaso del todo casual que coincidieran allí.»" },
+      { palabra: "Serenidad", categoria: "s. f.", definicion: "Calma y claridad de ánimo ante los contratiempos.", ejemplo: "«Mantuvo la serenidad durante toda la reunión.»" },
+      { palabra: " Alba", categoria: "s. f.", definicion: "Primera luz del día antes de salir el sol.", ejemplo: "«Salimos a caminar al alba.»" }
+    ];
+
+    const respaldosCitas = [
+      { texto: "La generosidad en el trato vuelve multiplicada.", autor: "Reflexión", obra: "" },
+      { texto: "No hay camino para la paz; la paz es el camino.", autor: "Mahatma Gandhi", obra: "" },
+      { texto: "El orden es el placer de la razón.", autor: "Paul Claudel", obra: "" }
+    ];
 
     const respaldosEfemerides = [
       { year: 1901, text: "Guglielmo Marconi recibe la primera señal transatlántica de radio sin hilos entre Cornualles y Terranova." },
@@ -281,6 +289,54 @@
     const hoyUtc = Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate());
     const diaDelAnio = Math.floor((hoyUtc - inicioAnio) / 86400000);
 
+    function formatearAnio(year) {
+      if (typeof year !== "number") return "Efeméride";
+      return year < 0 ? `${Math.abs(year)} a. C.` : `Año ${year}`;
+    }
+
+    function limpiarObra(obra) {
+      if (!obra || typeof obra !== "string") return "";
+      return obra.trim().replace(/^[·•\-–—|\s]+/, "").trim();
+    }
+
+    function pintarPalabra(p) {
+      if (!p) return;
+      document.getElementById("palabra").textContent =
+        p.palabra || p.word || p.termino || p.término || "Palabra";
+      document.getElementById("palabra-tipo").textContent =
+        p.categoria || p.tipo || p.categoría || p.gramatica || "";
+      document.getElementById("palabra-def").textContent =
+        p.definicion || p.definición || p.significado || p.descripcion || "";
+      const ejEl = document.getElementById("palabra-ejemplo");
+      if (p.ejemplo) {
+        ejEl.textContent = p.ejemplo;
+        ejEl.style.display = "block";
+      } else {
+        ejEl.style.display = "none";
+      }
+    }
+
+    function pintarCita(c) {
+      if (!c) return;
+      document.getElementById("cita-texto").textContent =
+        c.texto || c.cita || c.frase || "";
+      const autor = c.autor ? `— ${c.autor}` : "";
+      const obraLimpia = limpiarObra(c.obra);
+      document.getElementById("cita-autor").textContent =
+        obraLimpia ? `${autor} · ${obraLimpia}` : autor;
+    }
+
+    function pintarEfemeride(ev) {
+      if (!ev) return;
+      document.getElementById("wiki-titulo").textContent = formatearAnio(ev.year);
+      document.getElementById("wiki-texto").textContent = ev.text;
+    }
+
+    // Pintado inmediato de respaldos para evitar estados vacíos o de carga
+    pintarPalabra(respaldosPalabras[diaDelAnio % respaldosPalabras.length]);
+    pintarCita(respaldosCitas[diaDelAnio % respaldosCitas.length]);
+    pintarEfemeride(respaldosEfemerides[diaDelAnio % respaldosEfemerides.length]);
+
     async function fetchConTimeout(url, ms = CONFIG.timeoutMs) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), ms);
@@ -291,37 +347,52 @@
       }
     }
 
-    async function comprobarUrl(url) {
+    async function cargarPrimeroValido(urls) {
+      for (const url of urls) {
+        try {
+          const resp = await fetchConTimeout(url);
+          if (!resp.ok) continue;
+          const datos = await resp.json();
+          if (Array.isArray(datos) && datos.length > 0) {
+            return datos[diaDelAnio % datos.length];
+          }
+          if (datos && typeof datos === "object") {
+            const claves = Object.keys(datos);
+            if (claves.length > 0) return datos[claves[diaDelAnio % claves.length]];
+          }
+        } catch (_) {}
+      }
+      return null;
+    }
+
+    async function cargarEfemeride() {
+      const mes = String(ahora.getUTCMonth() + 1).padStart(2, "0");
+      const dia = String(ahora.getUTCDate()).padStart(2, "0");
+      const url = `https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mes}/${dia}`;
       try {
         const resp = await fetchConTimeout(url);
-        if (!resp.ok) {
-          return { ok: false, motivo: `${url} (HTTP ${resp.status})` };
-        }
+        if (!resp.ok) return;
         const datos = await resp.json();
-        return { ok: true, datos, url };
-      } catch (e) {
-        const tipo = e && e.name === "AbortError" ? "timeout" : "error/JSON";
-        return { ok: false, motivo: `${url} (${tipo})` };
-      }
+        const adecuados = (datos.events || []).filter(
+          (ev) => ev.text && ev.text.length >= 50 && ev.text.length <= 165
+        );
+        const lista = adecuados.length > 0 ? adecuados : (datos.events || []);
+        if (lista.length === 0) return;
+        const elegido = lista[(ahora.getUTCFullYear() * 37 + diaDelAnio) % lista.length];
+        pintarEfemeride(elegido);
+      } catch (_) {}
     }
 
-    async function cargarPrimeroValido(urls) {
-      const fallos = [];
-      for (const url of urls) {
-        const res = await comprobarUrl(url);
-        if (res.ok) return { datos: res.datos, url: res.url, fallos };
-        fallos.push(res.motivo);
-      }
-      return { datos: null, url: null, fallos };
-    }
+    (async () => {
+      const [p, c] = await Promise.all([
+        cargarPrimeroValido(CONFIG.urlsPalabras),
+        cargarPrimeroValido(CONFIG.urlsCitas),
+        cargarEfemeride()
+      ]).then(([palabra, cita]) => [palabra, cita]);
 
-    function obtenerEntrada(datos, indice) {
-      if (!datos) return null;
-      if (Array.isArray(datos) && datos.length > 0) {
-        return datos[indice % datos.length];
-      }
-      if (typeof datos === "object") {
-        const claves = Object.keys(datos);
-        if (claves.length > 0) {
-          return datos[claves[indice % claves.length]];
-        }
+      if (p) pintarPalabra(p);
+      if (c) pintarCita(c);
+    })();
+  </script>
+</body>
+</html>
