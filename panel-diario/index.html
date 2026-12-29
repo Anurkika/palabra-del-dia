@@ -232,20 +232,25 @@
     </div>
   </div>
 
-  <script>
+ <script>
     const CONFIG = {
       offsetHoras: 1,
+      timeoutMs: 4000,
       urlsPalabras: [
-        "../datos.json",
         "../palabras/datos.json",
         "../palabras/palabras.json",
-        "../palabras.json"
+        "../datos.json",
+        "../palabras.json",
+        "./palabras.json",
+        "./datos.json"
       ],
       urlsCitas: [
-        "../citas/citas/datos.json",
-        "../citas/citas.json",
         "../citas/datos.json",
-        "../citas.json"
+        "../citas/citas.json",
+        "../citas/citas/datos.json",
+        "../citas.json",
+        "./citas.json",
+        "./datos.json"
       ]
     };
 
@@ -268,16 +273,27 @@
     const hoyUtc = Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate());
     const diaDelAnio = Math.floor((hoyUtc - inicioAnio) / 86400000);
 
+    async function fetchConTimeout(url, ms = CONFIG.timeoutMs) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { cache: "no-store", signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function comprobarUrl(url) {
       try {
-        const resp = await fetch(url, { cache: "no-store" });
+        const resp = await fetchConTimeout(url);
         if (!resp.ok) {
-          return { ok: false, motivo: `${url} -> HTTP ${resp.status}` };
+          return { ok: false, motivo: `${url} (HTTP ${resp.status})` };
         }
         const datos = await resp.json();
         return { ok: true, datos, url };
       } catch (e) {
-        return { ok: false, motivo: `${url} -> JSON no válido o error de red` };
+        const tipo = e && e.name === "AbortError" ? "timeout" : "error/JSON";
+        return { ok: false, motivo: `${url} (${tipo})` };
       }
     }
 
@@ -321,7 +337,7 @@
       const url = `https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mes}/${dia}`;
 
       try {
-        const resp = await fetch(url, { cache: "no-store" });
+        const resp = await fetchConTimeout(url);
         if (!resp.ok) throw new Error("Error HTTP");
         const datos = await resp.json();
 
@@ -344,6 +360,8 @@
     }
 
     (async () => {
+      const efemeridePromise = cargarEfemeride();
+
       const resPalabras = await cargarPrimeroValido(CONFIG.urlsPalabras);
       const p = obtenerEntrada(resPalabras.datos, diaDelAnio);
       if (p) {
@@ -359,7 +377,8 @@
           ejEl.style.display = "block";
         }
       } else {
-        document.getElementById("palabra-def").textContent = resPalabras.fallos.join(" | ");
+        document.getElementById("palabra-def").textContent =
+          `No encontrado: ${resPalabras.fallos.slice(0, 2).join(" · ")}`;
       }
 
       const resCitas = await cargarPrimeroValido(CONFIG.urlsCitas);
@@ -372,10 +391,11 @@
         document.getElementById("cita-autor").textContent =
           obraLimpia ? `${autor} · ${obraLimpia}` : autor;
       } else {
-        document.getElementById("cita-texto").textContent = resCitas.fallos.join(" | ");
+        document.getElementById("cita-texto").textContent =
+          `No encontrado: ${resCitas.fallos.slice(0, 2).join(" · ")}`;
       }
 
-      await cargarEfemeride();
+      await efemeridePromise;
     })();
   </script>
 </body>
