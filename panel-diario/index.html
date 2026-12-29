@@ -25,7 +25,7 @@
       height: 480px;
       background: #ffffff;
       border: 4px solid #000000;
-      padding: 12px 16px;
+      padding: 10px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -35,38 +35,48 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 6px;
+      padding-bottom: 5px;
       border-bottom: 3px solid #000000;
-      font-size: 20px;
+      font-size: 18px;
       font-weight: 900;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
+      gap: 8px;
+    }
+
+    #fecha-panel {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .badge {
       background: #000000;
       color: #ffffff;
-      padding: 4px 10px;
-      font-size: 16px;
-      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .grid {
-      height: 410px;
+      height: 416px;
       display: grid;
-      grid-template-columns: 330px 1fr;
-      gap: 12px;
+      grid-template-columns: 304px 1fr;
+      gap: 10px;
       align-items: stretch;
     }
 
     .box {
       border: 3px solid #000000;
-      padding: 10px 13px;
+      padding: 9px 12px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      min-width: 0;
     }
 
     .tag {
@@ -74,68 +84,94 @@
       align-self: flex-start;
       background: #000000;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 2px 8px;
-      margin-bottom: 6px;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      margin-bottom: 5px;
+      white-space: nowrap;
+    }
+
+    .wiki-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .wiki-head .tag {
+      margin-bottom: 0;
+    }
+
+    .wiki-title {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      color: #000000;
+      white-space: nowrap;
     }
 
     .word-main {
-      font-size: 46px;
+      font-size: 40px;
       font-weight: 900;
       line-height: 1.02;
       letter-spacing: -0.02em;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
       word-break: break-word;
     }
 
     .word-meta {
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       font-style: italic;
       color: #222222;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .word-def {
-      font-size: 24px;
+      font-size: 20px;
       font-weight: 700;
-      line-height: 1.16;
+      line-height: 1.15;
       color: #000000;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .word-example {
-      font-size: 22px;
+      font-size: 18px;
       font-weight: 700;
-      line-height: 1.16;
+      line-height: 1.15;
       color: #000000;
       border-top: 2px solid #000000;
-      padding-top: 6px;
+      padding-top: 5px;
     }
 
     .right-col {
       display: grid;
-      grid-template-rows: 0.9fr 1.25fr;
-      gap: 10px;
+      grid-template-rows: 0.85fr 1.35fr;
+      gap: 9px;
       height: 100%;
+      min-width: 0;
     }
 
     .quote-text {
-      font-size: 24px;
+      font-size: 21px;
       font-weight: 800;
-      line-height: 1.18;
+      line-height: 1.16;
       color: #000000;
     }
 
     .quote-author {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 800;
       text-align: right;
       color: #000000;
       margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .wiki-box {
@@ -147,21 +183,13 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 4px;
-    }
-
-    .wiki-title {
-      font-size: 38px;
-      font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      color: #000000;
+      min-height: 0;
     }
 
     .wiki-text {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 600;
-      line-height: 1.16;
+      line-height: 1.18;
       color: #000000;
     }
   </style>
@@ -192,9 +220,11 @@
         </section>
 
         <section class="box wiki-box">
-          <div class="tag">Tal día como hoy</div>
-          <div class="wiki-content">
+          <div class="wiki-head">
+            <div class="tag">Tal día como hoy</div>
             <div class="wiki-title" id="wiki-titulo">Efeméride</div>
+          </div>
+          <div class="wiki-content">
             <p class="wiki-text" id="wiki-texto">Consultando archivo histórico...</p>
           </div>
         </section>
@@ -235,4 +265,118 @@
       `${dias[ahora.getUTCDay()]}, ${ahora.getUTCDate()} de ${meses[ahora.getUTCMonth()]} de ${ahora.getUTCFullYear()}`;
 
     const inicioAnio = Date.UTC(ahora.getUTCFullYear(), 0, 1);
-    const hoyUtc = Date.UTC(ahora
+    const hoyUtc = Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate());
+    const diaDelAnio = Math.floor((hoyUtc - inicioAnio) / 86400000);
+
+    async function comprobarUrl(url) {
+      try {
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) {
+          return { ok: false, motivo: `${url} -> HTTP ${resp.status}` };
+        }
+        const datos = await resp.json();
+        return { ok: true, datos, url };
+      } catch (e) {
+        return { ok: false, motivo: `${url} -> JSON no válido o error de red` };
+      }
+    }
+
+    async function cargarPrimeroValido(urls) {
+      const fallos = [];
+      for (const url of urls) {
+        const res = await comprobarUrl(url);
+        if (res.ok) return { datos: res.datos, url: res.url, fallos };
+        fallos.push(res.motivo);
+      }
+      return { datos: null, url: null, fallos };
+    }
+
+    function obtenerEntrada(datos, indice) {
+      if (!datos) return null;
+      if (Array.isArray(datos) && datos.length > 0) {
+        return datos[indice % datos.length];
+      }
+      if (typeof datos === "object") {
+        const claves = Object.keys(datos);
+        if (claves.length > 0) {
+          return datos[claves[indice % claves.length]];
+        }
+      }
+      return null;
+    }
+
+    function limpiarObra(obra) {
+      if (!obra || typeof obra !== "string") return "";
+      return obra.trim().replace(/^[·•\-–—|\s]+/, "").trim();
+    }
+
+    function formatearAnio(year) {
+      if (typeof year !== "number") return "Efeméride";
+      return year < 0 ? `${Math.abs(year)} a. C.` : `Año ${year}`;
+    }
+
+    async function cargarEfemeride() {
+      const mes = String(ahora.getUTCMonth() + 1).padStart(2, "0");
+      const dia = String(ahora.getUTCDate()).padStart(2, "0");
+      const url = `https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mes}/${dia}`;
+
+      try {
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) throw new Error("Error HTTP");
+        const datos = await resp.json();
+
+        const adecuados = (datos.events || []).filter(
+          (ev) => ev.text && ev.text.length >= 50 && ev.text.length <= 165
+        );
+        const lista = adecuados.length > 0 ? adecuados : (datos.events || []);
+        if (lista.length === 0) throw new Error("Sin eventos");
+
+        const indice = (ahora.getUTCFullYear() * 37 + diaDelAnio) % lista.length;
+        const elegido = lista[indice];
+
+        document.getElementById("wiki-titulo").textContent = formatearAnio(elegido.year);
+        document.getElementById("wiki-texto").textContent = elegido.text;
+      } catch (e) {
+        const ref = respaldosEfemerides[diaDelAnio % respaldosEfemerides.length];
+        document.getElementById("wiki-titulo").textContent = formatearAnio(ref.year);
+        document.getElementById("wiki-texto").textContent = ref.text;
+      }
+    }
+
+    (async () => {
+      const resPalabras = await cargarPrimeroValido(CONFIG.urlsPalabras);
+      const p = obtenerEntrada(resPalabras.datos, diaDelAnio);
+      if (p) {
+        document.getElementById("palabra").textContent =
+          p.palabra || p.word || p.termino || p.término || "Palabra";
+        document.getElementById("palabra-tipo").textContent =
+          p.categoria || p.tipo || p.categoría || p.gramatica || "";
+        document.getElementById("palabra-def").textContent =
+          p.definicion || p.definición || p.significado || p.descripcion || "";
+        const ejEl = document.getElementById("palabra-ejemplo");
+        if (p.ejemplo) {
+          ejEl.textContent = p.ejemplo;
+          ejEl.style.display = "block";
+        }
+      } else {
+        document.getElementById("palabra-def").textContent = resPalabras.fallos.join(" | ");
+      }
+
+      const resCitas = await cargarPrimeroValido(CONFIG.urlsCitas);
+      const c = obtenerEntrada(resCitas.datos, diaDelAnio);
+      if (c) {
+        document.getElementById("cita-texto").textContent =
+          c.texto || c.cita || c.frase || "";
+        const autor = c.autor ? `— ${c.autor}` : "";
+        const obraLimpia = limpiarObra(c.obra);
+        document.getElementById("cita-autor").textContent =
+          obraLimpia ? `${autor} · ${obraLimpia}` : autor;
+      } else {
+        document.getElementById("cita-texto").textContent = resCitas.fallos.join(" | ");
+      }
+
+      await cargarEfemeride();
+    })();
+  </script>
+</body>
+</html>
