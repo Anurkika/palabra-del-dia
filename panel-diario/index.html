@@ -25,7 +25,7 @@
       height: 480px;
       background: #ffffff;
       border: 4px solid #000000;
-      padding: 10px 14px;
+      padding: 8px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -35,7 +35,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 5px;
+      padding-bottom: 4px;
       border-bottom: 3px solid #000000;
       font-size: 18px;
       font-weight: 900;
@@ -53,7 +53,7 @@
     .badge {
       background: #000000;
       color: #ffffff;
-      padding: 3px 9px;
+      padding: 2px 9px;
       font-size: 14px;
       letter-spacing: 0.04em;
       white-space: nowrap;
@@ -61,22 +61,27 @@
     }
 
     .grid {
-      height: 416px;
+      height: 424px;
       display: grid;
-      grid-template-columns: 304px 1fr;
-      gap: 10px;
+      grid-template-columns: 314px 1fr;
+      gap: 9px;
       align-items: stretch;
     }
 
     .box {
       border: 3px solid #000000;
-      padding: 9px 12px;
+      padding: 8px 11px;
       background: #ffffff;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       min-width: 0;
+    }
+
+    .box:first-child {
+      justify-content: flex-start;
+      gap: 6px;
     }
 
     .tag {
@@ -89,16 +94,16 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       padding: 2px 7px;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
       white-space: nowrap;
     }
 
     .wiki-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 5px;
+      margin-bottom: 0;
     }
 
     .wiki-head .tag {
@@ -106,69 +111,70 @@
     }
 
     .wiki-title {
-      font-size: 24px;
+      font-size: 34px;
       font-weight: 900;
-      line-height: 1;
+      line-height: 0.98;
       letter-spacing: -0.02em;
       color: #000000;
       white-space: nowrap;
     }
 
     .word-main {
-      font-size: 40px;
+      font-size: 66px;
       font-weight: 900;
-      line-height: 1.02;
-      letter-spacing: -0.02em;
-      margin-bottom: 3px;
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 2px;
       word-break: break-word;
     }
 
     .word-meta {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 700;
       font-style: italic;
       color: #222222;
-      margin-bottom: 5px;
+      margin-bottom: 3px;
     }
 
     .word-def {
-      font-size: 20px;
+      font-size: 24px;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.14;
       color: #000000;
-      margin-bottom: 5px;
+      margin-bottom: 0;
     }
 
     .word-example {
-      font-size: 18px;
+      font-size: 21px;
       font-weight: 700;
-      line-height: 1.15;
+      line-height: 1.14;
       color: #000000;
       border-top: 2px solid #000000;
-      padding-top: 5px;
+      padding-top: 6px;
+      margin-top: auto;
     }
 
     .right-col {
       display: grid;
-      grid-template-rows: 0.85fr 1.35fr;
-      gap: 9px;
+      grid-template-rows: 0.78fr 1.46fr;
+      gap: 8px;
       height: 100%;
       min-width: 0;
     }
 
     .quote-text {
-      font-size: 21px;
+      font-size: 26px;
       font-weight: 800;
-      line-height: 1.16;
+      line-height: 1.13;
       color: #000000;
     }
 
     .quote-author {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 800;
       text-align: right;
       color: #000000;
-      margin-top: 4px;
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -176,20 +182,22 @@
 
     .wiki-box {
       justify-content: flex-start;
+      gap: 5px;
     }
 
     .wiki-content {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: center;
+      justify-content: flex-start;
+      padding-top: 0;
       min-height: 0;
     }
 
     .wiki-text {
-      font-size: 20px;
+      font-size: 28px;
       font-weight: 600;
-      line-height: 1.18;
+      line-height: 1.15;
       color: #000000;
     }
   </style>
@@ -232,7 +240,7 @@
     </div>
   </div>
 
- <script>
+  <script>
     const CONFIG = {
       offsetHoras: 1,
       timeoutMs: 4000,
@@ -390,13 +398,4 @@
         const obraLimpia = limpiarObra(c.obra);
         document.getElementById("cita-autor").textContent =
           obraLimpia ? `${autor} · ${obraLimpia}` : autor;
-      } else {
-        document.getElementById("cita-texto").textContent =
-          `No encontrado: ${resCitas.fallos.slice(0, 2).join(" · ")}`;
-      }
-
-      await efemeridePromise;
-    })();
-  </script>
-</body>
-</html>
+      } else
