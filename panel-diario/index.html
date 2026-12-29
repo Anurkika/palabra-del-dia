@@ -196,7 +196,7 @@
 
     .wiki-text {
       font-size: 28px;
-      font-weight: 600;
+      font-weight: 800;
       line-height: 1.15;
       color: #000000;
     }
@@ -325,77 +325,3 @@
         if (claves.length > 0) {
           return datos[claves[indice % claves.length]];
         }
-      }
-      return null;
-    }
-
-    function limpiarObra(obra) {
-      if (!obra || typeof obra !== "string") return "";
-      return obra.trim().replace(/^[·•\-–—|\s]+/, "").trim();
-    }
-
-    function formatearAnio(year) {
-      if (typeof year !== "number") return "Efeméride";
-      return year < 0 ? `${Math.abs(year)} a. C.` : `Año ${year}`;
-    }
-
-    async function cargarEfemeride() {
-      const mes = String(ahora.getUTCMonth() + 1).padStart(2, "0");
-      const dia = String(ahora.getUTCDate()).padStart(2, "0");
-      const url = `https://es.wikipedia.org/api/rest_v1/feed/onthisday/events/${mes}/${dia}`;
-
-      try {
-        const resp = await fetchConTimeout(url);
-        if (!resp.ok) throw new Error("Error HTTP");
-        const datos = await resp.json();
-
-        const adecuados = (datos.events || []).filter(
-          (ev) => ev.text && ev.text.length >= 50 && ev.text.length <= 165
-        );
-        const lista = adecuados.length > 0 ? adecuados : (datos.events || []);
-        if (lista.length === 0) throw new Error("Sin eventos");
-
-        const indice = (ahora.getUTCFullYear() * 37 + diaDelAnio) % lista.length;
-        const elegido = lista[indice];
-
-        document.getElementById("wiki-titulo").textContent = formatearAnio(elegido.year);
-        document.getElementById("wiki-texto").textContent = elegido.text;
-      } catch (e) {
-        const ref = respaldosEfemerides[diaDelAnio % respaldosEfemerides.length];
-        document.getElementById("wiki-titulo").textContent = formatearAnio(ref.year);
-        document.getElementById("wiki-texto").textContent = ref.text;
-      }
-    }
-
-    (async () => {
-      const efemeridePromise = cargarEfemeride();
-
-      const resPalabras = await cargarPrimeroValido(CONFIG.urlsPalabras);
-      const p = obtenerEntrada(resPalabras.datos, diaDelAnio);
-      if (p) {
-        document.getElementById("palabra").textContent =
-          p.palabra || p.word || p.termino || p.término || "Palabra";
-        document.getElementById("palabra-tipo").textContent =
-          p.categoria || p.tipo || p.categoría || p.gramatica || "";
-        document.getElementById("palabra-def").textContent =
-          p.definicion || p.definición || p.significado || p.descripcion || "";
-        const ejEl = document.getElementById("palabra-ejemplo");
-        if (p.ejemplo) {
-          ejEl.textContent = p.ejemplo;
-          ejEl.style.display = "block";
-        }
-      } else {
-        document.getElementById("palabra-def").textContent =
-          `No encontrado: ${resPalabras.fallos.slice(0, 2).join(" · ")}`;
-      }
-
-      const resCitas = await cargarPrimeroValido(CONFIG.urlsCitas);
-      const c = obtenerEntrada(resCitas.datos, diaDelAnio);
-      if (c) {
-        document.getElementById("cita-texto").textContent =
-          c.texto || c.cita || c.frase || "";
-        const autor = c.autor ? `— ${c.autor}` : "";
-        const obraLimpia = limpiarObra(c.obra);
-        document.getElementById("cita-autor").textContent =
-          obraLimpia ? `${autor} · ${obraLimpia}` : autor;
-      } else
