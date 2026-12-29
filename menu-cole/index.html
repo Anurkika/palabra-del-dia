@@ -20,7 +20,7 @@
       width: 800px;
       height: 480px;
       border: 4px solid #000000;
-      padding: 12px 18px;
+      padding: 10px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -30,9 +30,9 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 8px;
+      padding-bottom: 6px;
       border-bottom: 4px solid #000000;
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       text-transform: uppercase;
     }
@@ -40,8 +40,8 @@
     .badge {
       background: #000000;
       color: #ffffff;
-      padding: 4px 12px;
-      font-size: 18px;
+      padding: 3px 12px;
+      font-size: 17px;
     }
 
     .menu-hoy {
@@ -49,38 +49,47 @@
       display: flex;
       flex-direction: column;
       justify-content: space-evenly;
-      gap: 10px;
-      padding-top: 8px;
+      gap: 8px;
+      padding-top: 6px;
     }
 
     .plato {
       border: 3px solid #000000;
-      padding: 10px 16px;
+      padding: 8px 14px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .etiqueta {
       align-self: flex-start;
       background: #000000;
       color: #ffffff;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
-      padding: 2px 9px;
+      padding: 2px 8px;
       letter-spacing: 0.04em;
     }
 
     .texto-plato {
-      font-size: 46px;
+      font-size: 42px;
       font-weight: 900;
-      line-height: 1.05;
+      line-height: 1.04;
       letter-spacing: -0.02em;
     }
 
+    .guarnicion {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.1;
+      border-top: 2px solid #000000;
+      padding-top: 4px;
+      margin-top: 2px;
+    }
+
     .postre .texto-plato {
-      font-size: 38px;
+      font-size: 36px;
     }
   </style>
 </head>
@@ -100,6 +109,7 @@
       <section class="plato">
         <span class="etiqueta">2.º Plato</span>
         <div class="texto-plato" id="plato-2">Cargando menú...</div>
+        <div class="guarnicion" id="guarnicion" style="display:none;"></div>
       </section>
 
       <section class="plato postre">
@@ -110,13 +120,12 @@
   </div>
 
   <script>
-    // Sustituye este objeto por tu fuente real (JSON o datos del cole)
     const MENU_SEMANAL = {
-      1: { primero: "Lentejas estofadas", segundo: "Merluza al horno", postre: "Mandarina" },
-      2: { primero: "Arroz tres delicias", segundo: "Pollo asado", postre: "Yogur natural" },
-      3: { primero: "Crema de calabacín", segundo: "Tortilla de patata", postre: "Plátano" },
-      4: { primero: "Macarrones con tomate", segundo: "Pavo guisado", postre: "Pera" },
-      5: { primero: "Alubias blancas", segundo: "Croquetas caseras", postre: "Manzana" }
+      1: { primero: "Lentejas estofadas", segundo: "Merluza al horno", guarnicion: "Patatas panadera", postre: "Mandarina" },
+      2: { primero: "Arroz tres delicias", segundo: "Pollo asado", guarnicion: "Ensalada verde", postre: "Yogur natural" },
+      3: { primero: "Crema de calabacín", segundo: "Tortilla de patata", guarnicion: "Tomate aliñado", postre: "Plátano" },
+      4: { primero: "Macarrones con tomate", segundo: "Pavo guisado", guarnicion: "Puré de patata", postre: "Pera" },
+      5: { primero: "Alubias blancas", segundo: "Croquetas caseras", guarnicion: "Lechuga y zanahoria", postre: "Manzana" }
     };
 
     const ahora = new Date();
@@ -139,6 +148,11 @@
     if (datosHoy) {
       document.getElementById("plato-1").textContent = datosHoy.primero;
       document.getElementById("plato-2").textContent = datosHoy.segundo;
+      const gEl = document.getElementById("guarnicion");
+      if (datosHoy.guarnicion) {
+        gEl.textContent = `Guarnición: ${datosHoy.guarnicion}`;
+        gEl.style.display = "block";
+      }
       document.getElementById("postre").textContent = datosHoy.postre;
     } else {
       document.getElementById("contenedor-menu").innerHTML =
