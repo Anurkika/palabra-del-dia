@@ -73,14 +73,14 @@
     }
 
     .texto-plato {
-      font-size: 42px;
+      font-size: 36px;
       font-weight: 900;
       line-height: 1.04;
       letter-spacing: -0.02em;
     }
 
     .guarnicion {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 800;
       line-height: 1.1;
       border-top: 2px solid #000000;
@@ -89,7 +89,15 @@
     }
 
     .postre .texto-plato {
-      font-size: 36px;
+      font-size: 32px;
+    }
+
+    .aviso-texto {
+      font-size: 46px;
+      font-weight: 900;
+      line-height: 1.1;
+      text-align: center;
+      padding: 24px 10px;
     }
   </style>
 </head>
@@ -120,12 +128,98 @@
   </div>
 
   <script>
-    const MENU_SEMANAL = {
-      1: { primero: "Lentejas estofadas", segundo: "Merluza al horno", guarnicion: "Patatas panadera", postre: "Mandarina" },
-      2: { primero: "Arroz tres delicias", segundo: "Pollo asado", guarnicion: "Ensalada verde", postre: "Yogur natural" },
-      3: { primero: "Crema de calabacín", segundo: "Tortilla de patata", guarnicion: "Tomate aliñado", postre: "Plátano" },
-      4: { primero: "Macarrones con tomate", segundo: "Pavo guisado", guarnicion: "Puré de patata", postre: "Pera" },
-      5: { primero: "Alubias blancas", segundo: "Croquetas caseras", guarnicion: "Lechuga y zanahoria", postre: "Manzana" }
+    // Menú real basal de Enero 2027 (extraído del PDF del cole)
+    const MENU_POR_FECHA = {
+      "2027-01-11": {
+        primero: "Arroz integral eco con salsa de tomate",
+        segundo: "Albóndigas mixtas en salsa de zanahoria",
+        guarnicion: "Verduras asadas",
+        postre: "Naranja"
+      },
+      "2027-01-12": {
+        primero: "Lentejas eco cocidas con zanahoria",
+        segundo: "Pescadilla fresca al horno",
+        guarnicion: "Patata panadera asada",
+        postre: "Manzana eko"
+      },
+      "2027-01-13": {
+        primero: "Macarrones integrales con zanahoria, calabacín y tomate",
+        segundo: "Tortilla de patata eco",
+        guarnicion: "Ensalada de lechuga, pimiento rojo y zanahoria",
+        postre: "Yogur natural de proximidad"
+      },
+      "2027-01-14": {
+        primero: "Crema de calabaza fresca eco",
+        segundo: "Muslo de pollo fresco al horno",
+        guarnicion: "Ensalada de lechuga, tomate y cebolla",
+        postre: "Mandarina"
+      },
+      "2027-01-15": {
+        primero: "Acelgas frescas eco guisadas con patata",
+        segundo: "Melva fresca al horno con refrito de ajos",
+        guarnicion: "Ensalada de lechuga, tomate y pepino",
+        postre: "Pera eko"
+      },
+      "2027-01-18": {
+        primero: "Crema de brócoli fresco eco",
+        segundo: "Carne de pavo fresca estofada con tomate",
+        guarnicion: "Patatas y verduras",
+        postre: "Mandarina"
+      },
+      "2027-01-19": {
+        primero: "Alubias blancas eco estofadas con verduras",
+        segundo: "Pez palo fresco rebozado",
+        guarnicion: "Ensalada de lechuga, pimiento rojo y zanahoria",
+        postre: "Manzana eko"
+      },
+      "2027-01-20": {
+        primero: "Berza fresca eco al vapor con patata y ajos",
+        segundo: "Jamón de cerdo fresco a la plancha con pimientos",
+        guarnicion: "Ensalada de lechuga, tomate y cebolla",
+        postre: "Yogur natural de proximidad"
+      },
+      "2027-01-21": {
+        primero: "Coditos integrales con salsa de tomate",
+        segundo: "Revuelto eco de jamón y queso",
+        guarnicion: "Ensalada de lechuga, tomate y pepino",
+        postre: "Pera eko"
+      },
+      "2027-01-22": {
+        primero: "Crema de coliflor fresca eco",
+        segundo: "Garbanzos eco estofados con verduras",
+        guarnicion: "",
+        postre: "Manzana eko"
+      },
+      "2027-01-25": {
+        primero: "Puerros frescos eco rehogados con patata",
+        segundo: "Lomo de cerdo fresco a la plancha",
+        guarnicion: "Salsa de piperrada",
+        postre: "Naranja"
+      },
+      "2027-01-26": {
+        primero: "Alubias rojas eco guisadas con verduras",
+        segundo: "Pechuga de pollo fresca a la plancha al ajillo",
+        guarnicion: "Ensalada de lechuga, pimiento rojo y zanahoria",
+        postre: "Manzana eko"
+      },
+      "2027-01-27": {
+        primero: "Arroz integral eco con calabacín y zanahoria",
+        segundo: "Truchón asalmonado fresco al horno con ajos",
+        guarnicion: "Ensalada de lechuga, tomate y cebolla",
+        postre: "Yogur natural de proximidad"
+      },
+      "2027-01-28": {
+        primero: "Crema de zanahoria fresca eco",
+        segundo: "Lentejas eco guisadas con arroz",
+        guarnicion: "Ensalada de lechuga, tomate y pepino",
+        postre: "Manzana eko"
+      },
+      "2027-01-29": {
+        primero: "Borraja fresca eco cocida con patata y zanahoria",
+        segundo: "Faneca fresca al horno",
+        guarnicion: "",
+        postre: "Pera eko"
+      }
     };
 
     const ahora = new Date();
@@ -137,14 +231,17 @@
     }).formatToParts(ahora);
 
     const getPart = (tipo) => (partes.find((p) => p.type === tipo) || {}).value || "";
-    const diaSemana = new Date(
-      ahora.toLocaleString("en-US", { timeZone: "Europe/Madrid" })
-    ).getDay();
+    const isoHoy = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/Madrid",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).format(ahora);
 
     document.getElementById("dia-menu").textContent = `Menú · ${getPart("weekday")}`;
     document.getElementById("fecha-corta").textContent = `${getPart("day")} ${getPart("month")}`.toUpperCase();
 
-    const datosHoy = MENU_SEMANAL[diaSemana];
+    const datosHoy = MENU_POR_FECHA[isoHoy];
     if (datosHoy) {
       document.getElementById("plato-1").textContent = datosHoy.primero;
       document.getElementById("plato-2").textContent = datosHoy.segundo;
@@ -155,8 +252,12 @@
       }
       document.getElementById("postre").textContent = datosHoy.postre;
     } else {
+      const esNavidad = isoHoy >= "2026-12-23" && isoHoy <= "2027-01-08";
+      const mensaje = esNavidad
+        ? "Vacaciones de Navidad · Sin comedor"
+        : "Hoy no hay comedor escolar";
       document.getElementById("contenedor-menu").innerHTML =
-        '<section class="plato"><span class="etiqueta">Aviso</span><div class="texto-plato">Hoy no hay comedor escolar</div></section>';
+        `<section class="plato"><span class="etiqueta">Aviso</span><div class="aviso-texto">${mensaje}</div></section>`;
     }
   </script>
 </body>
