@@ -1,138 +1,5 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menú Comedor · Hoy (800x480)</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      width: 800px;
-      height: 480px;
-      background: #ffffff;
-      color: #000000;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow: hidden;
-    }
-
-    .panel {
-      width: 800px;
-      height: 480px;
-      border: 4px solid #000000;
-      padding: 10px 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 6px;
-      border-bottom: 4px solid #000000;
-      font-size: 22px;
-      font-weight: 900;
-      text-transform: uppercase;
-    }
-
-    .badge {
-      background: #000000;
-      color: #ffffff;
-      padding: 3px 12px;
-      font-size: 17px;
-    }
-
-    .menu-hoy {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-evenly;
-      gap: 8px;
-      padding-top: 6px;
-    }
-
-    .plato {
-      border: 3px solid #000000;
-      padding: 8px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .etiqueta {
-      align-self: flex-start;
-      background: #000000;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      padding: 2px 8px;
-      letter-spacing: 0.04em;
-    }
-
-    .texto-plato {
-      font-size: 42px;
-      font-weight: 900;
-      line-height: 1.04;
-      letter-spacing: -0.02em;
-    }
-
-    .guarnicion {
-      font-size: 24px;
-      font-weight: 800;
-      line-height: 1.1;
-      border-top: 2px solid #000000;
-      padding-top: 4px;
-      margin-top: 2px;
-    }
-
-    .postre .texto-plato {
-      font-size: 36px;
-    }
-
-    .aviso-texto {
-      font-size: 46px;
-      font-weight: 900;
-      line-height: 1.1;
-      text-align: center;
-      padding: 24px 10px;
-    }
-  </style>
-</head>
-<body>
-  <div class="panel">
-    <div class="header">
-      <span id="dia-menu">COMEDOR</span>
-      <span class="badge" id="fecha-corta">HOY</span>
-    </div>
-
-    <main class="menu-hoy" id="contenedor-menu">
-      <section class="plato">
-        <span class="etiqueta">1.º Plato</span>
-        <div class="texto-plato" id="plato-1">Cargando menú...</div>
-      </section>
-
-      <section class="plato">
-        <span class="etiqueta">2.º Plato</span>
-        <div class="texto-plato" id="plato-2">Cargando menú...</div>
-        <div class="guarnicion" id="guarnicion" style="display:none;"></div>
-      </section>
-
-      <section class="plato postre">
-        <span class="etiqueta">Postre</span>
-        <div class="texto-plato" id="postre">Cargando menú...</div>
-      </section>
-    </main>
-  </div>
-
-  <script>
-    // Rellena aquí las fechas reales del PDF del cole (YYYY-MM-DD)
-    const MENU_POR_FECHA = {
-      // "2027-01-11": { primero: "...", segundo: "...", guarnicion: "...", postre: "..." }
-    };
-
+<script>
+    const API_MENU_URL = "PEGA_AQUI_TU_URL_DE_APPS_SCRIPT";
     const VACACIONES_Y_FESTIVOS = [
       { desde: "2026-12-23", hasta: "2027-01-08", texto: "Vacaciones de Navidad · Sin comedor" }
     ];
@@ -156,27 +23,33 @@
     document.getElementById("dia-menu").textContent = `Menú · ${getPart("weekday")}`;
     document.getElementById("fecha-corta").textContent = `${getPart("day")} ${getPart("month")}`.toUpperCase();
 
-    const periodoSinCole = VACACIONES_Y_FESTIVOS.find(
-      (r) => isoHoy >= r.desde && isoHoy <= r.hasta
-    );
-    const datosHoy = periodoSinCole ? null : MENU_POR_FECHA[isoHoy];
-
-    if (periodoSinCole) {
+    function pintarAviso(texto) {
       document.getElementById("contenedor-menu").innerHTML =
-        `<section class="plato"><span class="etiqueta">Aviso</span><div class="aviso-texto">${periodoSinCole.texto}</div></section>`;
-    } else if (datosHoy) {
-      document.getElementById("plato-1").textContent = datosHoy.primero;
-      document.getElementById("plato-2").textContent = datosHoy.segundo;
-      const gEl = document.getElementById("guarnicion");
-      if (datosHoy.guarnicion) {
-        gEl.textContent = `Guarnición: ${datosHoy.guarnicion}`;
-        gEl.style.display = "block";
-      }
-      document.getElementById("postre").textContent = datosHoy.postre;
-    } else {
-      document.getElementById("contenedor-menu").innerHTML =
-        '<section class="plato"><span class="etiqueta">Aviso</span><div class="aviso-texto">Hoy no hay comedor escolar</div></section>';
+        `<section class="plato"><span class="etiqueta">Aviso</span><div class="aviso-texto">${texto}</div></section>`;
     }
-  </script>
-</body>
-</html>
+
+    (async () => {
+      const festivo = VACACIONES_Y_FESTIVOS.find((r) => isoHoy >= r.desde && isoHoy <= r.hasta);
+      if (festivo) {
+        pintarAviso(festivo.texto);
+        return;
+      }
+
+      try {
+        const resp = await fetch(`${API_MENU_URL}?fecha=${encodeURIComponent(isoHoy)}`, { cache: "no-store" });
+        const data = await resp.json();
+        if (!data || !data.disponible) {
+          pintarAviso((data && data.aviso) || "Hoy no hay comedor escolar");
+          return;
+        }
+        document.getElementById("plato-1").textContent = data.primero || "—";
+        document.getElementById("plato-2").textContent = data.segundo || "—";
+        const gEl = document.getElementById("guarnicion");
+        if (data.guarnicion) {
+          gEl.textContent = `Guarnición: ${data.guarnicion}`;
+          gEl.style.display = "block";
+        }
+        document.getElementById("postre").textContent = data.postre || "—";
+      } catch (_) {
+        pintarAviso("No se pudo leer el menú del colegio");
+      }
