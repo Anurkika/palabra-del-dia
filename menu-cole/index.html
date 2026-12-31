@@ -3,161 +3,273 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Menú Comedor · Hoy (800x480)</title>
+  <title>Menú Comedor · Hoy</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     html, body {
       width: 800px;
       height: 480px;
+      overflow: hidden;
       background: #ffffff;
       color: #000000;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
     }
-    .panel {
+
+    .pantalla {
       width: 800px;
       height: 480px;
-      border: 4px solid #000000;
-      padding: 10px 16px;
+      padding: 18px 22px 20px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      border: 3px solid #000000;
+      background: #ffffff;
     }
-    .header {
+
+    .cabecera {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 6px;
+      padding-bottom: 10px;
       border-bottom: 4px solid #000000;
+      margin-bottom: 16px;
+    }
+
+    .titulo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .fecha-badge {
+      background: #000000;
+      color: #ffffff;
+      padding: 6px 14px;
       font-size: 22px;
       font-weight: 900;
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
-    .badge {
-      background: #000000;
-      color: #ffffff;
-      padding: 3px 12px;
-      font-size: 17px;
-    }
-    .menu-hoy {
+
+    .contenedor-menu {
       flex: 1;
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
-      gap: 8px;
-      padding-top: 6px;
+      justify-content: space-between;
+      gap: 12px;
     }
-    .plato {
+
+    .bloque {
       border: 3px solid #000000;
-      padding: 12px 16px;
+      padding: 10px 14px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      justify-content: center;
+      flex: 1;
     }
+
+    .bloque.postre {
+      flex: 0.72;
+    }
+
     .etiqueta {
+      display: inline-block;
       align-self: flex-start;
       background: #000000;
       color: #ffffff;
       font-size: 14px;
       font-weight: 900;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      padding: 2px 8px;
-      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      margin-bottom: 6px;
     }
+
     .texto-plato {
-      font-size: 42px;
-      font-weight: 900;
-      line-height: 1.05;
-    }
-    .guarnicion {
-      font-size: 24px;
+      font-size: 27px;
       font-weight: 800;
-      border-top: 2px solid #000000;
-      padding-top: 6px;
-      display: none;
+      line-height: 1.18;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
-    .aviso-texto {
-      font-size: 44px;
-      font-weight: 900;
-      line-height: 1.12;
+
+    .guarnicion {
+      font-size: 19px;
+      font-weight: 700;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .aviso-box {
+      flex: 1;
+      border: 3px solid #000000;
+      padding: 20px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
       text-align: center;
-      padding: 24px 10px;
+    }
+
+    .aviso-box .etiqueta {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      margin-bottom: 0;
+    }
+
+    .aviso-texto {
+      font-size: 40px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .oculto {
+      display: none !important;
     }
   </style>
 </head>
 <body>
-  <div class="panel">
-    <div class="header">
-      <span id="dia-menu">COMEDOR</span>
-      <span class="badge" id="fecha-corta">HOY</span>
-    </div>
-    <main class="menu-hoy" id="contenedor-menu">
-      <section class="plato">
-        <span class="etiqueta">Aviso</span>
-        <div class="aviso-texto" id="aviso-texto">Vacaciones de Navidad · Sin comedor</div>
+  <div class="pantalla">
+    <header class="cabecera">
+      <div class="titulo" id="tituloDia">MENÚ · HOY</div>
+      <div class="fecha-badge" id="fechaBadge">--</div>
+    </header>
+
+    <main id="vistaMenu" class="contenedor-menu oculto">
+      <section class="bloque">
+        <span class="etiqueta">1.º Plato</span>
+        <div class="texto-plato" id="plato1">—</div>
+      </section>
+
+      <section class="bloque">
+        <span class="etiqueta">2.º Plato</span>
+        <div class="texto-plato" id="plato2">—</div>
+        <div class="guarnicion oculto" id="guarnicion"></div>
+      </section>
+
+      <section class="bloque postre">
+        <span class="etiqueta">Postre</span>
+        <div class="texto-plato" id="postre">—</div>
       </section>
     </main>
+
+    <section id="vistaAviso" class="aviso-box">
+      <span class="etiqueta">Aviso</span>
+      <div class="aviso-texto" id="textoAviso">Cargando menú...</div>
+    </section>
   </div>
 
   <script>
-    const API_MENU_URL = "https://script.google.com/macros/library/d/1k6m4WqJSugBmISPbpVOx3JSVQexTEx1ADQt8eWKQ3u_DyngaA5D3WSGh/1"; // Pega aquí tu URL .../exec si quieres probarla
-    const VACACIONES_Y_FESTIVOS = [
-      { desde: "2026-12-23", hasta: "2027-01-08", texto: "Vacaciones de Navidad · Sin comedor" }
+    // SUSTITUYE ESTO por tu URL real de Google Apps Script (la que acaba en /exec)
+    const API_URL = "PEGA_AQUI_TU_URL_EXEC";
+
+    const DIAS_SEMANA = [
+      "DOMINGO", "LUNES", "MARTES", "MIÉRCOLES", "JUEVES", "VIERNES", "SÁBADO"
     ];
 
-    const ahora = new Date();
-    const partes = new Intl.DateTimeFormat("es-ES", {
-      timeZone: "Europe/Madrid",
-      weekday: "long",
-      day: "numeric",
-      month: "long"
-    }).formatToParts(ahora);
-    const getPart = (t) => (partes.find((p) => p.type === t) || {}).value || "";
-    const isoHoy = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Europe/Madrid",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit"
-    }).format(ahora);
+    const MESES = [
+      "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO",
+      "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"
+    ];
 
-    document.getElementById("dia-menu").textContent = `Menú · ${getPart("weekday")}`;
-    document.getElementById("fecha-corta").textContent = `${getPart("day")} ${getPart("month")}`.toUpperCase();
+    function fechaHoyIso() {
+      const ahora = new Date();
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Madrid",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(ahora);
 
-    function pintarMenu(data) {
-      document.getElementById("contenedor-menu").innerHTML = `
-        <section class="plato">
-          <span class="etiqueta">1.º Plato</span>
-          <div class="texto-plato">${data.primero || "—"}</div>
-        </section>
-        <section class="plato">
-          <span class="etiqueta">2.º Plato</span>
-          <div class="texto-plato">${data.segundo || "—"}</div>
-          <div class="guarnicion" id="guarnicion" style="display:${data.guarnicion ? "block" : "none"};">Guarnición: ${data.guarnicion || ""}</div>
-        </section>
-        <section class="plato">
-          <span class="etiqueta">Postre</span>
-          <div class="texto-plato">${data.postre || "—"}</div>
-        </section>
-      `;
+      const y = partes.find(p => p.type === "year").value;
+      const m = partes.find(p => p.type === "month").value;
+      const d = partes.find(p => p.type === "day").value;
+      return `${y}-${m}-${d}`;
     }
 
-    function pintarAviso(texto) {
-      document.getElementById("contenedor-menu").innerHTML =
-        `<section class="plato"><span class="etiqueta">Aviso</span><div class="aviso-texto">${texto}</div></section>`;
+    function obtenerFechaEfectiva() {
+      const params = new URLSearchParams(window.location.search);
+      const fechaUrl = (params.get("fecha") || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(fechaUrl)) {
+        return fechaUrl;
+      }
+      return fechaHoyIso();
     }
 
-    const festivo = VACACIONES_Y_FESTIVOS.find((r) => isoHoy >= r.desde && isoHoy <= r.hasta);
-    if (festivo) {
-      pintarAviso(festivo.texto);
-    } else if (API_MENU_URL) {
-      fetch(`${API_MENU_URL}?fecha=${encodeURIComponent(isoHoy)}`, { cache: "no-store" })
-        .then((r) => r.json())
-        .then((data) => {
-          if (data && data.disponible) pintarMenu(data);
-          else pintarAviso((data && data.aviso) || "Hoy no hay comedor escolar");
-        })
-        .catch(() => pintarAviso("Hoy no hay comedor escolar"));
+    function actualizarCabecera(isoFecha) {
+      const [y, m, d] = isoFecha.split("-").map(Number);
+      const fechaObj = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+      const nombreDia = DIAS_SEMANA[fechaObj.getUTCDay()];
+      const nombreMes = MESES[m - 1] || "";
+
+      document.getElementById("tituloDia").textContent = `MENÚ · ${nombreDia}`;
+      document.getElementById("fechaBadge").textContent = `${d} ${nombreMes}`;
     }
+
+    function mostrarAviso(mensaje) {
+      document.getElementById("vistaMenu").classList.add("oculto");
+      document.getElementById("vistaAviso").classList.remove("oculto");
+      document.getElementById("textoAviso").textContent = mensaje;
+    }
+
+    function mostrarMenu(data) {
+      document.getElementById("plato1").textContent = data.primero || "—";
+      document.getElementById("plato2").textContent = data.segundo || "—";
+
+      const elGuarn = document.getElementById("guarnicion");
+      if (data.guarnicion && data.guarnicion.trim()) {
+        elGuarn.textContent = `Guarnición: ${data.guarnicion.trim()}`;
+        elGuarn.classList.remove("oculto");
+      } else {
+        elGuarn.textContent = "";
+        elGuarn.classList.add("oculto");
+      }
+
+      document.getElementById("postre").textContent = data.postre || "—";
+
+      document.getElementById("vistaAviso").classList.add("oculto");
+      document.getElementById("vistaMenu").classList.remove("oculto");
+    }
+
+    async function cargarMenu() {
+      const fecha = obtenerFechaEfectiva();
+      actualizarCabecera(fecha);
+
+      if (!API_URL || API_URL.includes("PEGA_AQUI_TU_URL_EXEC")) {
+        mostrarAviso("Falta configurar la URL /exec");
+        return;
+      }
+
+      try {
+        const url = `${API_URL}?fecha=${encodeURIComponent(fecha)}`;
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        const data = await resp.json();
+
+        if (!data || !data.disponible) {
+          mostrarAviso((data && data.aviso) || "Hoy no hay comedor escolar");
+          return;
+        }
+
+        mostrarMenu(data);
+      } catch (err) {
+        mostrarAviso("Error al cargar el menú");
+      }
+    }
+
+    cargarMenu();
   </script>
 </body>
 </html>
