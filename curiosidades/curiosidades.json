@@ -299,7 +299,7 @@
   { "id": 298, "categoria": "Geografía", "texto": "El fiordo de Sognefjord es uno de los más largos de Noruega." },
   { "id": 299, "categoria": "Alimentos", "texto": "La aceituna verde y la negra suelen provenir del mismo grado de madurez o curado." },
   { "id": 300, "categoria": "Historia", "texto": "La escritura jeroglífica combinaba signos fonéticos e ideográficos." }
-   { "id": 301, "categoria": "Espacio", "texto": "El viento solar es un flujo continuo de partículas cargadas del Sol." },
+  { "id": 301, "categoria": "Espacio", "texto": "El viento solar es un flujo continuo de partículas cargadas del Sol." },
   { "id": 302, "categoria": "Naturaleza", "texto": "Los koalas duermen hasta 18 o 20 horas por el bajo aporte del eucalipto." },
   { "id": 303, "categoria": "Historia", "texto": "El papiro se fabricaba entrelazando tiras de junco junto al Nilo." },
   { "id": 304, "categoria": "Ciencia", "texto": "La inercia explica por qué un cuerpo mantiene su movimiento sin fuerza." },
@@ -398,8 +398,7 @@
   { "id": 397, "categoria": "Cuerpo humano", "texto": "La vena cava devuelve sangre desoxigenada a la aurícula derecha." },
   { "id": 398, "categoria": "Geografía", "texto": "El río Indo atraviesa el subcontinente indio hasta el mar Arábigo." },
   { "id": 399, "categoria": "Alimentos", "texto": "La mostaza se prepara moliendo semillas con líquidos y especias." },
-  { "id": 400, "categoria": "Historia", "texto": "La fotografía instantánea popularizó revelar copias en minutos." }
-[
+  { "id": 400, "categoria": "Historia", "texto": "La fotografía instantánea popularizó revelar copias en minutos." },
   { "id": 401, "categoria": "Espacio", "texto": "La magnetosfera de Júpiter es la estructura más grande del sistema solar." },
   { "id": 402, "categoria": "Naturaleza", "texto": "Los erizos de tierra hibernan en nidos de hojas cuando baja la temperatura." },
   { "id": 403, "categoria": "Historia", "texto": "La imprenta de tipos metálicos móviles de Gutenberg usaba plomo, estaño y antimonio." },
