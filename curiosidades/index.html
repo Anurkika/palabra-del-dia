@@ -3,235 +3,160 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>¿Sabías qué? · 800x480</title>
+  <title>Curiosidad del Día</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
       width: 800px;
       height: 480px;
+      overflow: hidden;
       background: #ffffff;
       color: #000000;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      overflow: hidden;
+      font-family: Arial, Helvetica, sans-serif;
     }
-
-    .panel {
+    .pantalla {
       width: 800px;
       height: 480px;
-      background: #ffffff;
-      border: 4px solid #000000;
-      padding: 18px 22px;
+      padding: 20px 24px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 10px;
-      border-bottom: 3px solid #000000;
-      font-size: 17px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .badge {
-      background: #000000;
-      color: #ffffff;
-      padding: 4px 12px;
-      font-size: 14px;
-      letter-spacing: 0.06em;
-    }
-
-    .card {
-      flex: 1;
-      margin: 16px 0;
       border: 3px solid #000000;
-      padding: 22px 28px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
       background: #ffffff;
-      overflow: hidden;
     }
-
-    .top-row {
+    .cabecera {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 4px solid #000000;
+      margin-bottom: 20px;
     }
-
-    .tag {
-      background: #000000;
-      color: #ffffff;
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 12px;
-    }
-
-    .icon {
+    .titulo {
       font-size: 28px;
       font-weight: 900;
-      border: 2.5px solid #000000;
-      width: 42px;
-      height: 42px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
     }
-
-    .fact-wrap {
+    .fecha-badge {
+      background: #000000;
+      color: #ffffff;
+      padding: 6px 14px;
+      font-size: 22px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .tarjeta {
       flex: 1;
+      border: 3px solid #000000;
+      padding: 28px 34px;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: center;
+      position: relative;
       text-align: center;
-      padding: 10px 4px;
     }
-
-    .fact-text {
-      font-size: 31px;
-      font-weight: 800;
-      line-height: 1.24;
+    .categoria-badge {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      background: #000000;
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 900;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 5px 12px;
+    }
+    .numero-badge {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      font-size: 16px;
+      font-weight: 900;
       color: #000000;
     }
-
-    .fact-text.medium {
-      font-size: 26px;
-      line-height: 1.25;
-    }
-
-    .fact-text.long {
-      font-size: 22px;
-      line-height: 1.26;
-    }
-
-    .footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 13px;
+    .texto-curiosidad {
+      font-size: 36px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #222222;
+      line-height: 1.3;
+      margin-top: 20px;
+      word-break: break-word;
     }
   </style>
 </head>
 <body>
-  <div class="panel">
-    <header class="header">
-      <span id="fecha-panel"></span>
-      <span class="badge">CURIOSIDAD DEL DÍA</span>
+  <div class="pantalla">
+    <header class="cabecera">
+      <div class="titulo">CURIOSIDAD DEL DÍA</div>
+      <div class="fecha-badge" id="fechaBadge">--</div>
     </header>
 
-    <main class="card">
-      <div class="top-row">
-        <span class="tag">¿Sabías qué...?</span>
-        <span class="icon">?</span>
-      </div>
-
-      <div class="fact-wrap">
-        <p class="fact-text" id="curiosidad-texto">Cargando curiosidad del día...</p>
-      </div>
-
-      <div class="footer">
-        <span id="fuente-estado">Dato diario</span>
-        <span>800×480</span>
-      </div>
+    <main class="tarjeta">
+      <span class="categoria-badge" id="categoriaBadge">Cargando</span>
+      <span class="numero-badge" id="numeroBadge"></span>
+      <div class="texto-curiosidad" id="textoCuriosidad">Cargando curiosidad...</div>
     </main>
   </div>
 
   <script>
-    const OFFSET_HORAS = 1;
-    const ahora = new Date(Date.now() + OFFSET_HORAS * 3600 * 1000);
-    const dias = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-    const meses = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    const JSON_URL = "./curiosidades.json";
 
-    const fechaISO = ahora.toISOString().slice(0, 10);
-    document.getElementById("fecha-panel").textContent =
-      `${dias[ahora.getUTCDay()]}, ${ahora.getUTCDate()} de ${meses[ahora.getUTCMonth()]} de ${ahora.getUTCFullYear()}`;
-
-    const respaldos = [
-      "Los pulpos tienen tres corazones, nueve cerebros y la sangre de color azul debido al cobre que transporta su oxígeno.",
-      "La miel natural nunca caduca: se han encontrado vasijas de miel comestible de más de tres mil años en tumbas egipcias.",
-      "Las nutrias marinas se dan la mano mientras duermen flotando en el agua para que la corriente no las separe.",
-      "Un día en Venus dura más que un año venusiano: tarda más en girar sobre sí mismo que en dar una vuelta al Sol.",
-      "Las abejas pueden reconocer rostros humanos de forma similar a como lo hacemos nosotros.",
-      "El corazón de una ballena azul es tan grande que una persona podría nadar por sus arterias principales.",
-      "Los flamencos no nacen rosas: su plumaje adquiere ese color por los pigmentos de las algas y crustáceos que comen.",
-      "En Suiza es ilegal tener una sola cobaya porque son animales muy sociales y sufren si viven sin compañía.",
-      "Los árboles de un bosque se comunican y comparten nutrientes bajo tierra a través de una red de hongos en sus raíces.",
-      "El sonido viaja unas cuatro veces más rápido en el agua que en el aire."
+    const MESES = [
+      "ENERO", "FEBRERO", "MARZO", "ABRIL", "MAYO", "JUNIO",
+      "JULIO", "AGOSTO", "SEPTIEMBRE", "OCTUBRE", "NOVIEMBRE", "DICIEMBRE"
     ];
 
-    function aplicarTexto(texto, origen) {
-      const el = document.getElementById("curiosidad-texto");
-      el.textContent = texto;
-      el.classList.remove("medium", "long");
-      if (texto.length > 175) {
-        el.classList.add("long");
-      } else if (texto.length > 115) {
-        el.classList.add("medium");
+    function obtenerFechaEfectiva() {
+      const param = (new URLSearchParams(window.location.search).get("fecha") || "").trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(param)) {
+        const [y, m, d] = param.split("-").map(Number);
+        return new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
       }
-      document.getElementById("fuente-estado").textContent = origen;
+      const partes = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Europe/Madrid",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
+      const y = Number(partes.find(p => p.type === "year").value);
+      const m = Number(partes.find(p => p.type === "month").value);
+      const d = Number(partes.find(p => p.type === "day").value);
+      return new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
     }
 
-    async function traducirAlEspanol(textoIngles) {
-      const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(textoIngles)}&langpair=en|es`;
-      const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) throw new Error("Fallo en traducción");
-      const data = await resp.json();
-      const traducido = data?.responseData?.translatedText;
-      if (!traducido || traducido.includes("MYMEMORY WARNING")) {
-        throw new Error("Cuota de traducción agotada");
-      }
-      return traducido;
+    function numeroDiaDelAnio(fechaUtc) {
+      const inicio = Date.UTC(fechaUtc.getUTCFullYear(), 0, 0);
+      return Math.floor((fechaUtc.getTime() - inicio) / 86400000);
     }
 
     async function cargarCuriosidad() {
-      const params = new URLSearchParams(window.location.search);
-      const forzarNueva = params.get("nueva") === "1";
-      const claveCache = `curiosidad_${fechaISO}`;
-
-      if (!forzarNueva) {
-        const guardada = localStorage.getItem(claveCache);
-        if (guardada) {
-          aplicarTexto(guardada, "Dato del día");
-          return;
-        }
-      }
-
-      const endpoint = forzarNueva
-        ? "https://uselessfacts.jsph.pl/api/v2/facts/random?language=en"
-        : "https://uselessfacts.jsph.pl/api/v2/facts/today?language=en";
+      const fecha = obtenerFechaEfectiva();
+      const d = fecha.getUTCDate();
+      const m = fecha.getUTCMonth();
+      document.getElementById("fechaBadge").textContent = `${d} ${MESES[m]}`;
 
       try {
-        const resp = await fetch(endpoint, { cache: "no-store" });
-        if (!resp.ok) throw new Error("Fallo en API de curiosidades");
-        const data = await resp.json();
-        const textoEn = (data?.text || "").trim();
-        if (!textoEn || textoEn.length > 260) throw new Error("Texto vacío o demasiado largo");
+        const resp = await fetch(`${JSON_URL}?_=${Date.now()}`);
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const lista = await resp.json();
 
-        const textoEs = await traducirAlEspanol(textoEn);
-        localStorage.setItem(claveCache, textoEs);
-        aplicarTexto(textoEs, "Dato del día · Traducido");
-      } catch (e) {
-        const inicioAnio = Date.UTC(ahora.getUTCFullYear(), 0, 1);
-        const hoyUtc = Date.UTC(ahora.getUTCFullYear(), ahora.getUTCMonth(), ahora.getUTCDate());
-        const diaDelAnio = Math.floor((hoyUtc - inicioAnio) / 86400000);
-        const fallback = respaldos[diaDelAnio % respaldos.length];
-        aplicarTexto(fallback, "Dato del día");
+        if (!Array.isArray(lista) || lista.length === 0) {
+          throw new Error("El JSON está vacío");
+        }
+
+        const diaAnio = numeroDiaDelAnio(fecha);
+        const indice = (diaAnio - 1) % lista.length;
+        const item = lista[indice];
+
+        document.getElementById("categoriaBadge").textContent = item.categoria || "General";
+        document.getElementById("numeroBadge").textContent = `#${item.id || indice + 1}`;
+        document.getElementById("textoCuriosidad").textContent = item.texto || "—";
+      } catch (err) {
+        document.getElementById("categoriaBadge").textContent = "Aviso";
+        document.getElementById("numeroBadge").textContent = "";
+        document.getElementById("textoCuriosidad").textContent =
+          `No se pudo cargar el JSON (${err.message})`;
       }
     }
 
